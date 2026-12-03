@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Master Scooter Care | Combos por modelo</title>
+<meta name="description" content="Elige tu scooter y mira los combos de mantenimiento de Master Motosport, Miami.">
+<meta name="theme-color" content="#060303">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060303; --panel:#121214; --panel2:#1a1a1e; --line:#2a2a30;
+  --red:#ff1a1a; --red2:#d71920; --blue:#1e90ff; --blue2:#00b4ff;
+  --white:#ffffff; --muted:#a6a6ae; --ok:#22c55e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--white)}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.disp{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(6,3,3,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top img{height:34px}
+.top .back{font-weight:700;font-size:15px;padding:8px 10px 8px 0;color:var(--muted)}
+.top .back:empty{display:none}
+.stripe{height:4px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%)}
+
+/* hero */
+.hero{position:relative;padding:28px 0 22px;text-align:center;overflow:hidden}
+.hero img{width:min(78%,360px);display:block;margin:0 auto 14px}
+.hero h1{font-size:44px;line-height:.95;font-weight:900;font-style:italic}
+.hero h1 b{color:var(--red)}
+.hero p{color:var(--muted);margin:10px auto 0;max-width:34ch}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border:1.5px solid var(--blue2);color:var(--blue2);border-radius:999px;font-weight:700;font-size:14px;transform:skewX(-8deg)}
+.badge span{transform:skewX(8deg)}
+.speed{position:absolute;left:-10%;right:-10%;height:2px;opacity:.35}
+.speed.a{top:18px;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+.speed.b{bottom:8px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+
+h2.sec{font-size:26px;font-weight:800;font-style:italic;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:6px;height:22px;background:var(--red);transform:skewX(-14deg)}
+
+/* model grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.model{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .12s,border-color .12s}
+.model:active{transform:scale(.98)}
+.model:hover{border-color:var(--blue)}
+.model:after{content:"";position:absolute;right:-18px;top:0;bottom:0;width:44px;background:linear-gradient(180deg,var(--blue),var(--red));transform:skewX(-14deg);opacity:.9}
+.model .brand{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.model .name{font-size:26px;font-weight:800;font-style:italic;line-height:1;padding-right:26px}
+.model .name.long{font-size:20px}
+.model .n{font-size:13px;color:var(--blue2);font-weight:600;margin-top:8px}
+
+/* combo cards */
+.mhead{padding:22px 0 6px}
+.mhead .brand{color:var(--blue2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.mhead h1{font-size:46px;font-weight:900;font-style:italic;line-height:1}
+.mhead p{color:var(--muted);margin-top:6px}
+.combo{display:block;position:relative;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:16px;margin-bottom:12px}
+.combo:nth-child(even){border-left-color:var(--blue)}
+.combo .num{position:absolute;right:14px;top:10px;font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:900;font-style:italic;font-size:42px;line-height:1;color:#ffffff12}
+.combo h3{font-size:25px;font-weight:800;font-style:italic;line-height:1.05;padding-right:40px}
+.combo ul{list-style:none;margin:10px 0 12px}
+.combo li{position:relative;padding-left:18px;font-size:14.5px;color:#dcdce2;margin:3px 0}
+.combo li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:3px;background:var(--blue2);transform:skewX(-20deg)}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.more{font-weight:700;font-size:14px;color:var(--blue2);white-space:nowrap}
+.price{line-height:1.1}
+.price .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.price .big{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:900;font-size:34px;color:var(--white)}
+.price .reg{font-size:13px;color:var(--muted);text-decoration:line-through}
+.price .ask{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:22px;color:var(--blue2);text-transform:uppercase}
+.until{display:inline-block;margin-top:2px;font-size:12px;color:#ffd0d0;background:#ff1a1a22;border:1px solid #ff1a1a55;padding:2px 8px;border-radius:6px}
+
+/* detail */
+.detail h1{font-size:44px;font-weight:900;font-style:italic;line-height:1;margin-top:20px}
+.detail .for{color:var(--blue2);font-weight:700;margin-top:6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.box h4{font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;font-size:18px;font-weight:800;letter-spacing:.04em;margin-bottom:8px;color:var(--white)}
+.box ul{list-style:none}
+.box li{position:relative;padding-left:22px;margin:7px 0;color:#e4e4ea}
+.box li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:3px;background:var(--red);transform:skewX(-20deg)}
+.box.blue li:before{background:var(--blue2)}
+.box .price .big{font-size:48px}
+.box.cond li{font-size:14px;color:var(--muted)}
+
+/* CTA */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.cta .in{max-width:528px;margin:0 auto}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;background:var(--red2);color:#fff;font-family:"Saira Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 8px 24px #d7192055}
+.wa:active{transform:scale(.99)}
+.wa svg{width:24px;height:24px}
+.wa.off{background:#2a2a30;color:var(--muted);box-shadow:none;cursor:default;font-size:17px}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.5}
+.foot .addr{color:#d0d0d6}
+.empty,.err{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin-top:16px}
+.load{display:flex;justify-content:center;padding:60px 0}
+.load i{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--red);border-right-color:var(--blue);animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (max-width:360px){.hero h1{font-size:38px}.model .name{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="back" id="back" href="#/"></a><a href="#/" style="margin-left:auto"><img src="logo.jpg" alt="Master Motosport"></a></div><div class="stripe"></div></header>
+<main class="wrap" id="app"><div class="load"><i></i></div></main>
+<div class="cta" id="cta" hidden><div class="in" id="ctaIn"></div></div>
+
+<script>
+/* ===== CONFIGURACIÓN: ID de la hoja de Google (no cambia) ===== */
+const SHEET_ID = "124aZvw5MeV6hA158JGAntMXMPrjMI-D7tYn6zwRUJNY";
+
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const yes = v => ["si","sí","yes","true","1","x"].includes(String(v||"").trim().toLowerCase());
+const list = v => String(v??"").split("|").map(x=>x.trim()).filter(Boolean);
+
+function money(v){
+  if(v==null||v==="") return null; if(typeof v==="number") return v;
+  let s=String(v).replace(/[^0-9.,\-]/g,""); if(!s) return null;
+  const lc=s.lastIndexOf(","), ld=s.lastIndexOf(".");
+  if(lc>ld && s.length-lc-1<=2) s=s.replace(/\./g,"").replace(",",".");
+  else s=s.replace(/,/g,"");
+  const n=parseFloat(s); return isFinite(n)?n:null;
+}
+const fmt = n => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
+function pdate(v){
+  v=String(v||"").trim(); if(!v) return null; let m;
+  if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return new Date(+m[1],m[2]-1,+m[3]);
+  if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)) return new Date(+m[3],m[1]-1,+m[2]);
+  const d=new Date(v); return isNaN(d)?null:d;
+}
+const dstr = d => d.toLocaleDateString("es-US",{day:"numeric",month:"long",year:"numeric"});
+
+async function sheet(name){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`;
+  const r=await fetch(url,{cache:"no-store"}); if(!r.ok) throw new Error(name+" "+r.status);
+  const t=await r.text();
+  const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+  if(j.status==="error") throw new Error(name+" "+JSON.stringify(j.errors));
+  const h=j.table.cols.map(c=>(c.label||"").trim());
+  return j.table.rows.map(r=>{const o={};h.forEach((k,i)=>{const c=r.c[i];let v=c?(c.v??c.f??""):"";
+    if(typeof v==="string"){const m=v.match(/^Date\((\d+),(\d+),(\d+)/); if(m) v=`${m[1]}-${+m[2]+1}-${m[3]}`;}
+    o[k]=typeof v==="string"?v.trim():v;});return o;}).filter(o=>Object.values(o).some(v=>v!==""));
+}
+let DB=null;
+async function load(){
+  const [models,combos,aj]=await Promise.all([sheet("Modelos"),sheet("Combos"),sheet("Ajustes")]);
+  const cfg={}; aj.forEach(r=>{const k=String(r["Campo"]??"").toLowerCase(); const v=String(r["Valor"]??"");
+    if(k.startsWith("whatsapp")) cfg.wa=v.replace(/\D/g,"");
+    else if(k.startsWith("direc")) cfg.addr=v;
+    else if(k.startsWith("horario")) cfg.hours=v;
+    else if(k.startsWith("título")||k.startsWith("titulo")) cfg.title=v;
+    else if(k.startsWith("subt")) cfg.sub=v;
+    else if(k.startsWith("nota")) cfg.legal=v; });
+  const today=new Date(); today.setHours(0,0,0,0);
+  const live=combos.filter(c=>{
+    if(!yes(c["Activo"])) return false;
+    const d=pdate(c["Desde"]), h=pdate(c["Hasta"]);
+    if(d && d>today) return false;
+    if(h && h<today) return false;
+    return true;
+  }).map(c=>({model:String(c["Modelo"]),n:c["N"],name:String(c["Combo"]),serv:list(c["Servicios"]),ben:list(c["Beneficios"]),cond:list(c["Condiciones"]),
+    reg:money(c["Precio actual"]),promo:money(c["Precio promocional"]),until:pdate(c["Hasta"]),id:slug(String(c["Combo"]||c["N"]))}));
+  const ms=models.filter(m=>yes(m["Activo"])).sort((a,b)=>(+a["Orden"]||99)-(+b["Orden"]||99))
+    .map(m=>({name:String(m["Modelo"]),brand:String(m["Marca"]??""),id:slug(m["Modelo"]),combos:live.filter(c=>slug(c.model)===slug(m["Modelo"]))}));
+  DB={cfg,models:ms};
+}
+
+function priceHTML(c,big){
+  if(c.promo!=null){
+    return `<div class="price"><div class="lbl">Precio promocional</div><div class="big">${fmt(c.promo)}</div>${c.reg!=null&&c.reg>c.promo?`<div class="reg">Precio regular ${fmt(c.reg)}</div>`:""}${c.until?`<div class="until">Válido hasta el ${dstr(c.until)}</div>`:""}</div>`;
+  }
+  return `<div class="price"><div class="lbl">Precio</div><div class="ask">Consultar precio</div>${c.until?`<div class="until">Válido hasta el ${dstr(c.until)}</div>`:""}</div>`;
+}
+function waLink(text){ return DB.cfg.wa ? `https://wa.me/${DB.cfg.wa}?text=${encodeURIComponent(text)}` : null; }
+function cta(text,label){
+  const el=$("#cta"), url=waLink(text);
+  el.hidden=false;
+  $("#ctaIn").innerHTML = url
+    ? `<a class="wa" href="${url}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(label)}</span></a>`
+    : `<div class="wa off">WhatsApp de reservas: próximamente</div>`;
+}
+function foot(home){
+  const c=DB.cfg;
+  return `<div class="foot">${c.addr?`<div class="addr">${esc(c.addr)}</div>`:""}${c.hours?`<div>${esc(c.hours)}</div>`:""}${home&&c.legal?`<div style="margin-top:6px">${esc(c.legal)}</div>`:""}<div style="margin-top:6px">Master Motosport · Miami</div></div>`;
+}
+
+function home(){
+  $("#back").textContent="";
+  const c=DB.cfg;
+  const t=(c.title||"MASTER SCOOTER CARE").split(" ");
+  const last=t.pop();
+  $("#app").innerHTML=`
+  <section class="hero"><div class="speed a"></div>
+    <h1 class="disp">${esc(t.join(" "))} <b>${esc(last)}</b></h1>
+    ${c.sub?`<p>${esc(c.sub)}</p>`:""}
+    <div class="badge"><span>Combos por modelo · Reserva por WhatsApp</span></div>
+  <div class="speed b"></div></section>
+  <h2 class="sec disp">Elige tu scooter</h2>
+  ${DB.models.length?`<div class="grid">${DB.models.map(m=>`
+    <a class="model" href="#/m/${m.id}"><div class="brand">${esc(m.brand||"Scooter")}</div><div><div class="name disp${m.name.length>9?" long":""}">${esc(m.name)}</div><div class="n">${m.combos.length} ${m.combos.length===1?"combo":"combos"} →</div></div></a>`).join("")}</div>`
+  :`<div class="empty">Pronto publicaremos los modelos.</div>`}
+  ${foot(true)}`;
+  cta("Hola Master Motosport, vi el catálogo de combos y quiero información.","Escríbenos por WhatsApp");
+}
+function model(id){
+  const m=DB.models.find(x=>x.id===id); if(!m) return home();
+  $("#back").textContent="‹ Modelos"; $("#back").href="#/";
+  $("#app").innerHTML=`
+  <section class="mhead"><div class="brand">${esc(m.brand||"Scooter")}</div><h1 class="disp">${esc(m.name)}</h1><p>Combos disponibles para tu ${esc(m.name)}.</p></section>
+  <h2 class="sec disp">Combos</h2>
+  <div>${m.combos.length?m.combos.map(c=>`
+    <a class="combo" href="#/m/${m.id}/${c.id}"><div class="num">${esc(c.n)}</div>
+      <h3 class="disp">${esc(c.name)}</h3>
+      <ul>${c.serv.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="row">${priceHTML(c)}<span class="more">Ver detalle ›</span></div>
+    </a>`).join(""):`<div class="empty">Por ahora no hay combos activos para este modelo. Escríbenos y te ayudamos.</div>`}</div>
+  ${foot()}`;
+  cta(`Hola Master Motosport, tengo una ${m.name} y quiero información de los combos.`,`Consultar por mi ${m.name}`);
+}
+function combo(mid,cid){
+  const m=DB.models.find(x=>x.id===mid); const c=m&&m.combos.find(x=>x.id===cid); if(!c) return model(mid);
+  $("#back").textContent="‹ "+m.name; $("#back").href="#/m/"+m.id;
+  $("#app").innerHTML=`
+  <section class="detail"><h1 class="disp">${esc(c.name)}</h1><div class="for">Para ${esc(m.name)}</div>
+    <div class="box">${priceHTML(c)}</div>
+    <div class="box"><h4>Incluye</h4><ul>${c.serv.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    ${c.ben.length?`<div class="box blue"><h4>Beneficios</h4><ul>${c.ben.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
+    ${c.cond.length?`<div class="box cond"><h4>Condiciones</h4><ul>${c.cond.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
+  </section>${foot()}`;
+  const p=c.promo!=null?` (${fmt(c.promo)})`:"";
+  cta(`Hola Master Motosport, quiero reservar el combo ${c.name}${p} para mi ${m.name}.`,"Reservar por WhatsApp");
+}
+function route(){
+  window.scrollTo(0,0);
+  const p=location.hash.replace(/^#\/?/,"").split("/");
+  if(p[0]==="m"&&p[1]&&p[2]) return combo(p[1],p[2]);
+  if(p[0]==="m"&&p[1]) return model(p[1]);
+  home();
+}
+load().then(()=>{route();addEventListener("hashchange",route)}).catch(e=>{
+  console.error(e);
+  $("#app").innerHTML=`<div class="err">No pudimos cargar el catálogo. Revisa tu conexión e intenta de nuevo.<br><br><button class="wa" style="font-size:18px" onclick="location.reload()">Reintentar</button></div>`;
+});
+</script>
+</body>
+</html>
