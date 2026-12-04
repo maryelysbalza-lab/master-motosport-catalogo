@@ -403,8 +403,24 @@ a.go{color:inherit}
 .camp .ft .checks{margin:6px 0 4px}
 .camp .ft .ftp{font-size:13.5px;color:#d9d6ef}
 /* Ride Together: condiciones en letra pequeña */
-.rt-terms{margin-top:8px;font-size:12px;line-height:1.35;color:#bdb9d9}
-.rt-terms b{color:#ffe6a8;font-weight:700}
+.rt-terms{margin-top:10px;font-size:12px;line-height:1.35;color:#bdb9d9}
+.rt-terms summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border:1px solid #16e0ff88;border-radius:999px;color:#bff6ff;font-weight:700;font-size:13px;cursor:pointer;list-style:none}
+.rt-terms summary::-webkit-details-marker{display:none}
+.rt-terms summary:after{content:"›";font-size:18px;line-height:1;transition:transform .2s}
+.rt-terms[open] summary:after{transform:rotate(90deg)}
+.rt-terms b{display:block;margin-top:8px;color:#ffe6a8;font-weight:700}
+.flashp{position:relative;margin-top:22px;border-radius:20px;padding:20px 18px;overflow:hidden;border:2px solid #ffd36b;background:radial-gradient(120% 90% at 100% 0,#ffd36b40,transparent 55%),linear-gradient(140deg,#3a0d2e,#1a0830 55%,#0b1636);box-shadow:0 0 34px #ffd36b66,inset 0 0 22px #ffd36b22}
+.flashp .fl-k{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,var(--sun) 60%,var(--mag));color:#1a0820;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.flashp .fl-k svg{width:16px;height:16px}
+.flashp h3{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(36px,10.5vw,58px);line-height:.92;margin-top:12px;text-shadow:0 0 16px #ff2bd688}
+.flashp h3 b{display:block;color:#ffd36b;font-size:1.25em;text-shadow:0 0 22px #ffd36bcc}
+.flashp p{margin-top:10px;color:#f1eefc;font-weight:600;font-size:15.5px}
+.flashp .fl-btn{margin-top:14px;width:100%}
+.hero-flash{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 14px;border-radius:16px;border:2px solid #ffd36b;background:#1a0830cc;box-shadow:0 0 22px #ffd36b77;color:#fff;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:17px;text-align:left}
+.hero-flash svg{width:20px;height:20px;color:#ffd36b;flex:none}
+.hero-flash small{display:block;color:#ffd36b;font-size:12px;letter-spacing:.12em}
+.flash-chip{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#ffd36b;color:#1a0820;font-style:normal;font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.flash-li span{color:#ffe6a8;font-weight:700}
 .rt-terms ul{margin:3px 0 0 16px;padding:0}
 .rt-terms li{margin:1px 0}
 </style>
@@ -470,11 +486,11 @@ const T={
   b3a:"Tu moto te acompaña todos los días.",b3b:"Nosotros queremos seguir cuidándola.",
   rtk:"Promoción secundaria",rtpend:"Pendiente de aprobación · no activa",rtt:"Ride Together",rtsub:"Ven con un amigo",
   rtmsg:"No vengas solo. ¡Trae a un amigo y ambos reciben un descuento!",
-  rtprop:"Propuesta pendiente de aprobación:",rtterms:"Condiciones:",
+  rtprop:"Propuesta pendiente de aprobación:",rtsee:"Ver condiciones",rtterms:"Condiciones:",
   rtlist:["Amigo nuevo: 10% de descuento en su primer servicio elegible, máximo $15.","Cliente que refiere: $10 de crédito por cada referido que complete y pague su servicio.","Vigencia del crédito: 60 días.","Tope de crédito acumulado: $30 por cliente.","No acumulable con otras promociones."],
   ftsub:"Servicio completo · Combo 2 en todos los modelos",ftprice:"Precio según tu modelo. Elige tu scooter para verlo o consultarlo.",
   waAsk:"Consultar por WhatsApp",waAskMsg:"Quiero consultar el precio.",
-  ftbadge:"Promoción principal",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
+  ftbadge:"Producto estrella",flk:"Flash 2027 · Promoción principal",fla:"Revisión preventiva",flb:"Gratis",flp:"Revisamos tu scooter sin costo. Escríbenos y agenda tu revisión.",flbtn:"Quiero mi revisión gratis",flmsg:"Quiero mi revisión preventiva gratis (Flash 2027).",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
   go:"Elige tu moto",wa:"Escríbenos por WhatsApp",
   f1:"Revisión preventiva gratis",f2:"Combos por modelo",f3:"Reserva fácil por WhatsApp",
   pick:"Elige tu scooter",models:"modelos",combo1:"combo",combos:"combos",nomodels:"Pronto publicaremos los modelos.",
@@ -492,11 +508,11 @@ const T={
   b3a:"Your ride is with you every day.",b3b:"We want to keep taking care of it.",
   rtk:"Secondary promotion",rtpend:"Pending approval · not active",rtt:"Ride Together",rtsub:"Bring a friend",
   rtmsg:"Don't ride alone. Bring a friend and you both get a discount!",
-  rtprop:"Proposal pending approval:",rtterms:"Terms:",
+  rtprop:"Proposal pending approval:",rtsee:"See terms",rtterms:"Terms:",
   rtlist:["New friend: 10% off their first eligible service, up to $15.","Referring customer: $10 credit for each referral who completes and pays for their service.","Credit valid for 60 days.","Credit cap: $30 per customer.","Can't be combined with other promotions."],
   ftsub:"Full service · Bundle 2 for every model",ftprice:"Price depends on your model. Choose your scooter to see it or ask.",
   waAsk:"Ask on WhatsApp",waAskMsg:"I'd like to know the price.",
-  ftbadge:"Main promotion",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
+  ftbadge:"Star service",flk:"Flash 2027 · Main promotion",fla:"Free preventive",flb:"Check-up",flp:"We check your scooter at no cost. Message us to book your check-up.",flbtn:"I want my free check-up",flmsg:"I'd like my free preventive check-up (Flash 2027).",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
   go:"Find your ride",wa:"Message us on WhatsApp",
   f1:"Free preventive check-up",f2:"Bundles for your model",f3:"Easy booking on WhatsApp",
   pick:"Choose your scooter",models:"models",combo1:"bundle",combos:"bundles",nomodels:"Models coming soon.",
@@ -627,7 +643,8 @@ function priceHTML(c){
   if(c.promo!=null) return `<div class="price"><div class="lbl">${t.promo}</div><div class="big">${fmt(c.promo)}</div>${c.reg!=null&&c.reg>c.promo?`<div class="reg">${t.reg} ${fmt(c.reg)}</div>`:""}${u}</div>`;
   return `<div class="price"><div class="lbl">${t.price}</div><div class="ask">${t.ask}</div>${u}</div>`;
 }
-const checks = arr => `<ul class="checks">${arr.map(x=>`<li>${I("chk")}<span>${esc(x)}</span></li>`).join("")}</ul>`;
+const isFlash = x => /revisi[oó]n preventiva gratis/i.test(x);
+const checks = arr => `<ul class="checks">${arr.map(x=>`<li${isFlash(x)?' class="flash-li"':""}>${I("chk")}<span>${esc(x)}${isFlash(x)?`<em class="flash-chip">Flash 2027</em>`:""}</span></li>`).join("")}</ul>`;
 const stagger = i => `style="animation-delay:${(i*70)}ms"`;
 // Número oficial confirmado por Marye: +1 305-965-4844. Si la hoja (Ajustes) trae otro número, manda la hoja.
 const WA_OFICIAL="13059654844";
@@ -660,6 +677,7 @@ function home(){
       <h1 class="camp-h1">${esc(t.h1a)} <b>${esc(t.h1b)}</b></h1>
       <div class="camp-h2">${esc(t.h2)}</div>
       <p class="camp-lead">${esc(t.lead)}</p>
+      <a class="hero-flash" href="#flash" onclick="event.preventDefault();document.getElementById('flash').scrollIntoView({behavior:'smooth',block:'center'})">${I("shield")}<span><small>Flash 2027</small>${esc(t.fla)} ${esc(t.flb)}</span>${I("chev")}</a>
     </div>
   </section>
   <div class="camp">
@@ -669,7 +687,13 @@ function home(){
       <div class="b-two alt">${esc(t.b3a)} <b>${esc(t.b3b)}</b></div>
     </div>
     <div>
-      <div class="ft"><div class="fk">Flash 2027</div>
+      <div class="flashp" id="flash">
+        <div class="fl-k">${I("shield")}<span>${esc(t.flk)}</span></div>
+        <h3>${esc(t.fla)} <b>${esc(t.flb)}</b></h3>
+        <p>${esc(t.flp)}</p>
+        <a class="btn wab fl-btn" href="${waLink(t.waBase+". "+t.flmsg)}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.flbtn)}</span></a>
+      </div>
+      <div class="ft">
         <span class="badge">${STAR}<span>${esc(t.ftbadge)}</span></span>
         <h3>Master <b>Full Throttle</b></h3>
         ${ftServ.length?`<div class="ftk">${esc(t.ftsub)}</div>${checks(ftServ)}<div class="ftp">${esc(t.ftprice)}</div>`:`<div class="tbd">${esc(t.fttbd)}</div>`}
@@ -684,7 +708,7 @@ function home(){
           <div class="rt-top"><span class="rt-k">${esc(t.rtk)}</span>${REFERIDOS_ACTIVA?"":`<span class="rt-pend">${esc(t.rtpend)}</span>`}</div>
           <h3>${esc(t.rtt)} <span>– ${esc(t.rtsub)}</span></h3>
           <p class="rt-lead">${esc(t.rtmsg)}</p>
-          <div class="rt-terms"><b>${esc(REFERIDOS_ACTIVA?t.rtterms:t.rtprop)}</b><ul>${t.rtlist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+          <details class="rt-terms"><summary>${esc(t.rtsee)}</summary><b>${esc(REFERIDOS_ACTIVA?t.rtterms:t.rtprop)}</b><ul>${t.rtlist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
         </div>
       </section>
     </div>
