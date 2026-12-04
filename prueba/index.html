@@ -225,7 +225,11 @@ h2.mini:before{content:"";width:6px;height:22px;background:linear-gradient(var(-
 /* ===== Barra inferior ===== */
 .cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#04030aee 40%)}
 .cta .in{max-width:560px;margin:0 auto}
-.wa{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;border-radius:16px;background:linear-gradient(180deg,#2fe072,#1fb655);color:#fff;font-family:var(--disp);font-weight:900;font-size:22px;line-height:1.02;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 8px 26px #25d36655,inset 0 1px 0 #ffffff55}
+.wa{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;border-radius:16px;background:linear-gradient(100deg,#1fb655,#2fe072 45%,#16e0ff 140%);color:#fff;font-family:var(--disp);font-weight:900;font-size:22px;line-height:1.02;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;border:1px solid #b8ffd6;box-shadow:0 0 0 1px #25d36666,0 0 22px #25d36699,0 0 44px #16e0ff44,inset 0 1px 0 #ffffff66;animation:waglow 2.4s ease-in-out infinite}
+.wa:active{transform:scale(.98)}
+.wa small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:0;text-transform:none;opacity:.92;margin-top:3px}
+@keyframes waglow{50%{box-shadow:0 0 0 1px #25d366aa,0 0 32px #25d366cc,0 0 60px #16e0ff66,inset 0 1px 0 #ffffff66}}
+@media (prefers-reduced-motion:reduce){.wa{animation:none}}
 .wa .wlogo{width:36px;height:36px;flex:none}
 .wa span{flex:1;text-align:center}
 .wa .chev{width:22px;height:22px;flex:none}
@@ -346,8 +350,10 @@ async function sheet(name){
     o[k]=typeof v==="string"?v.trim():v;});return o;}).filter(o=>Object.values(o).some(v=>v!==""));
 }
 // Orden visual: SERVICE COMPLETO MASTER siempre primero; los demás conservan el orden de la hoja.
+// Numeración: cada combo se renumera 1, 2, 3... según su posición en el modelo (no usa la columna N de la hoja).
+// Las fichas se abren por el nombre del combo, así que los enlaces no dependen del número.
 const COMBO_PRIMERO="service-completo-master";
-const primero=list=>[...list.filter(c=>c.id===COMBO_PRIMERO),...list.filter(c=>c.id!==COMBO_PRIMERO)];
+const primero=list=>[...list.filter(c=>c.id===COMBO_PRIMERO),...list.filter(c=>c.id!==COMBO_PRIMERO)].map((c,i)=>({...c,n:i+1}));
 let DB=null;
 async function load(){
   const [models,combos,aj]=await Promise.all([sheet("Modelos"),sheet("Combos"),sheet("Ajustes")]);
@@ -379,13 +385,13 @@ function priceHTML(c){
 }
 const checks = arr => `<ul class="checks">${arr.map(x=>`<li>${I("chk")}<span>${esc(x)}</span></li>`).join("")}</ul>`;
 const stagger = i => `style="animation-delay:${(i*70)}ms"`;
-function waLink(text){ return DB.cfg.wa ? `https://wa.me/${DB.cfg.wa}?text=${encodeURIComponent(text)}` : null; }
-/* Sin número de WhatsApp en la hoja: NO hay botón, solo un aviso. */
-function cta(text,label){
+// Número oficial confirmado por Marye: +1 305-965-4844. Si la hoja (Ajustes) trae otro número, manda la hoja.
+const WA_OFICIAL="13059654844";
+const WA_BASE="Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones";
+function waLink(text){ const n=DB.cfg.wa||WA_OFICIAL; return `https://wa.me/${n}?text=${encodeURIComponent(text)}`; }
+function cta(text,label,sub){
   const url=waLink(text); $("#cta").hidden=false;
-  $("#ctaIn").innerHTML = url
-    ? `<a class="wa" href="${url}" target="_blank" rel="noopener">${I("walogo","wlogo")}<span>${esc(label)}</span>${I("chev","chev")}</a>`
-    : `<div class="soon" role="note">${I("info")}<span><b>Reservas por WhatsApp muy pronto.</b>Estamos activando la línea de citas.</span></div>`;
+  $("#ctaIn").innerHTML = `<a class="wa" id="waBtn" href="${url}" target="_blank" rel="noopener">${I("walogo","wlogo")}<span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:""}</span>${I("chev","chev")}</a>`;
 }
 function foot(home){
   const c=DB.cfg;
@@ -431,7 +437,7 @@ function home(){
     </a>`}).join("")}</div>`
   :`<div class="empty">Pronto publicaremos los modelos.</div>`}
   ${foot(true)}`;
-  cta("Hola Master Motosport, vi el catálogo de combos y quiero información.","Escríbenos por WhatsApp");
+  cta(WA_BASE+".","Escríbenos por WhatsApp","Respuesta directa de Master Motosport");
 }
 function model(id){
   const m=DB.models.find(x=>x.id===id); if(!m) return home();
@@ -456,7 +462,7 @@ function model(id){
     </a>`).join(""):`<div class="empty">Por ahora no hay combos activos para este modelo.</div>`}</div>
   ${foot()}`;
   const on=document.querySelector(".chip.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
-  cta(`Hola Master Motosport, tengo una ${s.main} y quiero información de los combos.`,`Consultar por mi ${s.main}`);
+  cta(`${WA_BASE}. Modelo: ${m.brand?m.brand+" ":""}${m.name}.`,`Consultar por mi ${s.main}`,"Chat directo por WhatsApp");
 }
 function combo(mid,cid){
   const m=DB.models.find(x=>x.id===mid); const c=m&&m.combos.find(x=>x.id===cid); if(!c) return model(mid);
@@ -479,8 +485,7 @@ function combo(mid,cid){
     ${c.cond.length?`<div class="note cond">${I("info")}<div><b>Condiciones</b><ul>${c.cond.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
     <div class="navb"><a class="pri" href="#/m/${m.id}">${I("chevl")}Más combos de ${esc(s.main)}</a><a href="#/">${MOTO()}Elegir otro modelo</a></div>
   </section>${foot()}`;
-  const p=c.promo!=null?` (${fmt(c.promo)})`:"";
-  cta(`Hola Master Motosport, quiero reservar el combo ${c.name}${p} para mi ${m.name}.`,"Reservar por WhatsApp");
+  cta(`${WA_BASE}. Modelo: ${m.brand?m.brand+" ":""}${m.name}. Combo ${c.n}: ${c.name}.`,"Reservar por WhatsApp",`${c.name} · ${s.main}`);
 }
 
 /* Tarjeta de modelo: la moto arranca antes de cambiar de pantalla */
