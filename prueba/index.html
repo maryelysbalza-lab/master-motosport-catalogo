@@ -264,6 +264,56 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 .starbadge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff7a3d 55%,#ff2bd6);color:#1a0820;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:14px;box-shadow:0 0 18px #ffd36b88}
 .starbadge svg{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.combo.star{animation:none;opacity:1}}
+
+/* ===== Campaña Miami Night Ride 2027 ===== */
+.lang{display:flex;border:1px solid #ffffff33;border-radius:999px;overflow:hidden;font-family:var(--disp);font-weight:800;letter-spacing:.06em;font-size:15px;flex:none}
+.lang button{padding:8px 12px;min-height:40px;color:#cfcbe8}
+.lang button.on{background:linear-gradient(135deg,var(--mag),var(--red));color:#fff}
+.logobar .lang{margin-left:auto}
+.logobar .lang+.home{margin-left:6px}
+.cover .copy .eyebrow{text-transform:uppercase}
+.cover .copy h1.camp-h1{font-size:clamp(44px,12.5vw,100px)}
+.cover .copy h1.camp-h1 b{font-size:1em}
+.cover .camp-h2{display:inline-block;margin-top:10px;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(22px,6.6vw,44px);line-height:1;color:#fff;background:linear-gradient(135deg,var(--red),var(--mag));padding:4px 14px;transform:skewX(-8deg);box-shadow:0 0 22px #ff1a3c88}
+.cover .copy p.camp-lead{max-width:34ch;font-size:15px}
+.cover .riders{position:absolute;left:50%;bottom:12%;width:min(88vw,460px);transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:4%;z-index:3}
+.cover .riders svg{filter:drop-shadow(0 0 14px #16e0ff55) drop-shadow(0 10px 14px #000)}
+.cover .riders .s1{width:54%;--b1:#ff1a3c;--b2:#16e0ff;animation:bob 2.4s ease-in-out infinite}
+.cover .riders .s2{width:42%;--b1:#1e90ff;--b2:#ff2bd6;animation:bob 2.4s .5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.intro .cover .riders{animation:ridein 1.5s .6s cubic-bezier(.15,.75,.2,1) both}
+.camp .msgs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.camp .msgs::-webkit-scrollbar{display:none}
+.camp .msg{flex:none;width:78%;max-width:330px;scroll-snap-align:start;border-radius:16px;padding:18px 16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(30,20,64,.85),rgba(9,8,20,.92));font-family:var(--disp);font-weight:800;font-style:italic;text-transform:uppercase;font-size:24px;line-height:1.05}
+.camp .msg em{display:block;font-style:normal;font-family:Inter,sans-serif;text-transform:none;font-weight:600;font-size:15px;line-height:1.35;color:var(--muted);margin-top:8px}
+.camp .msg:nth-child(odd){border-color:#16e0ff55;box-shadow:0 0 18px #16e0ff22}
+.camp .msg:nth-child(even){border-color:#ff2bd655;box-shadow:0 0 18px #ff2bd622}
+.camp .flash{position:relative;margin-top:22px;border-radius:18px;padding:18px 16px;overflow:hidden;background:linear-gradient(120deg,#1a0830,#2a0b3d 50%,#0b1636);border:1px solid #ffd36b66}
+.camp .flash:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,#ffd36b55,transparent)}
+.camp .flash .k{font-family:var(--disp);font-weight:900;font-style:italic;letter-spacing:.12em;color:#ffd36b;text-shadow:0 0 10px #ffd36b99;text-transform:uppercase;font-size:16px}
+.camp .flash .t{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:34px;line-height:.95;margin-top:4px}
+.camp .flash p{margin-top:8px;color:#e9e6fb;font-weight:500}
+.camp .ft{position:relative;margin-top:16px;border-radius:18px;border:2px solid transparent;padding:18px 16px;background:linear-gradient(165deg,rgba(48,18,70,.98),rgba(12,8,26,.99)) padding-box,linear-gradient(120deg,#ffd36b,var(--mag) 35%,var(--cyan) 65%,#ffd36b) border-box;background-size:100% 100%,250% 250%;animation:starflow 6s linear infinite;box-shadow:0 0 28px #ff2bd655}
+.camp .ft .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,var(--sun) 55%,var(--mag));color:#1a0820;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.camp .ft .badge svg{width:15px;height:15px}
+.camp .ft h3{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(38px,11vw,60px);line-height:.9;margin-top:10px;text-shadow:0 0 18px #ff2bd699}
+.camp .ft h3 b{color:var(--cyan);text-shadow:0 0 16px #16e0ffaa}
+.camp .ft .tbd{margin-top:12px;padding:10px 12px;border:1px dashed #ffd36b88;border-radius:12px;color:#ffe6a8;font-size:14px;font-weight:600}
+.camp .ctas{display:grid;gap:12px;margin-top:20px}
+.camp .btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border-radius:16px;font-family:var(--disp);font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.camp .btn.pri{background:linear-gradient(135deg,var(--red),var(--mag));box-shadow:0 0 24px #ff2bd677}
+.camp .btn.wab{background:linear-gradient(100deg,#1fb655,#2fe072 45%,#16e0ff 140%);border:1px solid #b8ffd6;box-shadow:0 0 22px #25d36699}
+.camp .btn svg{width:28px;height:28px}
+@media (min-width:900px){
+  .cover .copy p.camp-lead{background:rgba(6,5,26,.72);padding:10px 14px;border-radius:12px;max-width:40ch;font-size:18px}
+  .cover .riders{left:68%;width:min(36vw,480px)}
+  .camp{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+  .camp .msgs{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible;margin:0;padding:0}
+  .camp .msg{width:auto;max-width:none}
+  .camp .ctas{grid-template-columns:1fr 1fr}
+  .camp .btn{font-size:19px;white-space:nowrap;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){.camp .ft,.cover .riders svg{animation:none}}
 </style>
 </head>
 <body>
@@ -285,6 +335,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
   <symbol id="palm" viewBox="0 0 100 200"><path d="M50 200 C48 150 44 110 52 62" stroke="#07030c" stroke-width="5" fill="none"/>
     <g fill="#07030c"><path d="M52 62 C40 50 22 48 4 58 C22 46 40 46 52 60Z"/><path d="M52 62 C62 46 80 42 98 50 C80 42 62 44 52 60Z"/><path d="M52 62 C44 40 30 30 14 30 C32 26 46 38 53 60Z"/>
     <path d="M52 62 C58 38 72 26 90 24 C74 30 60 42 53 60Z"/><path d="M52 62 C50 44 54 26 62 12 C58 28 56 44 54 60Z"/><path d="M52 62 C36 62 22 72 14 88 C24 70 38 62 52 63Z"/><path d="M52 62 C66 62 80 70 88 86 C78 70 66 64 53 63Z"/></g></symbol>
+  <symbol id="scooter" viewBox="0 0 124 72">
+    <g fill="#0b0b0d" stroke="#fff" stroke-width="3"><circle cx="24" cy="58" r="11"/><circle cx="100" cy="58" r="11"/></g>
+    <g fill="none" stroke-width="2.5"><circle cx="24" cy="58" r="5.5" stroke="var(--b2)"/><circle cx="100" cy="58" r="5.5" stroke="var(--b2)"/></g>
+    <path d="M6 46 Q8 30 32 30 L60 33 L62 48 L28 50 Z" fill="var(--b1)"/>
+    <path d="M14 40 L56 38" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M22 29 Q36 21 58 25 L58 31 L24 31 Z" fill="#0b0b0d"/>
+    <path d="M58 47 L84 47 L86 52 L56 52 Z" fill="#5d5d68"/>
+    <path d="M80 50 L88 18 Q92 11 99 13 L97 22 L90 50 Z" fill="var(--b2)"/>
+    <path d="M90 47 Q100 40 112 49 L108 52 Q100 47 92 51 Z" fill="var(--b1)"/>
+    <path d="M94 13 L88 5" stroke="#c9c9d1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 5 L96 5" stroke="#c9c9d1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M99 18 L106 20 L99 24 Z" fill="#fff"/>
+    <path d="M106 20 L124 14 L124 30 Z" fill="#ffffff22"/>
+  </symbol>
   <symbol id="chk" viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.5" fill="currentColor"/></symbol>
   <symbol id="tagi" viewBox="0 0 24 24"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5L21 11.5 12.5 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></symbol>
@@ -296,13 +360,61 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
   <symbol id="walogo" viewBox="0 0 32 32"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.8c.4 0 .8 0 1 .6l1.2 2.8c.1.3 0 .6-.1.8l-.9 1.1c-.2.2-.2.5 0 .8a10 10 0 0 0 4.6 4.1c.3.1.6.1.8-.1l1.1-1.3c.2-.3.6-.3.9-.2l2.7 1.3c.4.2.5.5.4.9-.3 1.5-1.7 2.6-3.3 2.5-2.1-.2-4.7-1.4-6.8-3.5s-3.4-4.7-3.6-6.6c-.1-1.6.8-3 2.2-3.1z" fill="currentColor"/></symbol>
 </svg>
 
-<div style="background:#ffd400;color:#000;font:700 13px/1.2 Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;letter-spacing:.02em">Versión de prueba. No compartir. Lee la hoja real de Google Sheets.</div>
-<header class="logobar"><div class="in"><a class="back" id="back" href="#/" hidden></a><a class="home" href="#/" aria-label="Inicio"><img src="logo.jpg" alt="Master Motosport"></a></div><div class="neonline"></div></header>
+<div style="background:#ffd400;color:#000;font:700 13px/1.2 Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;letter-spacing:.02em" id="pv">Versión de prueba. No compartir. Lee la hoja real de Google Sheets.</div>
+<header class="logobar"><div class="in"><a class="back" id="back" href="#/" hidden></a><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">ENGLISH</button></div><a class="home" href="#/" aria-label="Inicio"><img src="logo.jpg" alt="Master Motosport"></a></div><div class="neonline"></div></header>
 <main class="wrap" id="app"><div class="load"><svg class="moto"><use href="#moto"/></svg>Cargando catálogo</div></main>
 <div class="cta" id="cta" hidden><div class="in" id="ctaIn"></div></div>
 
 <script>
 /* ===== CONFIGURACIÓN: ID de la hoja de Google (no cambia) ===== */
+
+/* ===== Idiomas (solo textos fijos; los datos de la hoja se muestran tal cual) ===== */
+const T={
+ es:{pv:"Versión de prueba. No compartir. Lee la hoja real de Google Sheets.",load:"Cargando catálogo",
+  h2:"Volvimos a rodar contigo.",lead:"Para quienes usan su scooter o su moto pequeña para trabajar, moverse y ahorrar cada día.",
+  secmsg:"Seguimos aquí",
+  msgs:[["¿Hace tiempo que no nos visitas?","¡Aquí seguimos!"],["Tu scooter sigue siendo importante.","Y para nosotros, tú también."],["No necesitas la moto más grande","para llegar más lejos."],["Tu moto te acompaña todos los días.","Nosotros queremos seguir cuidándola."],["¡Volvamos a rodar juntos!",""]],
+  flasht:"Una razón para volver a visitarnos",flashp:"Campaña Flash 2027 de Master Motosport en Miami.",
+  ftbadge:"Promoción principal",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
+  go:"Elige tu moto",wa:"Escríbenos por WhatsApp",
+  f1:"Revisión preventiva gratis",f2:"Combos por modelo",f3:"Reserva fácil por WhatsApp",
+  pick:"Elige tu scooter",models:"modelos",combo1:"combo",combos:"combos",nomodels:"Pronto publicaremos los modelos.",
+  waSub:"Respuesta directa de Master Motosport",back:"Modelos",forYour:m=>`Combos disponibles para tu ${m}.`,
+  change:"Cambiar de modelo",combosT:"Combos",avail:"disponibles",star:"Producto estrella",see:"Ver combo",
+  nocombos:"Por ahora no hay combos activos para este modelo.",askMine:m=>`Consultar por mi ${m}`,chat:"Chat directo por WhatsApp",
+  comboK:"Combo",for:m=>`Para ${m}`,incl:"Incluye",cond:"Condiciones",more:m=>`Más combos de ${m}`,other:"Elegir otro modelo",book:"Reservar por WhatsApp",
+  promo:"Precio promocional",reg:"Precio regular",until:d=>`Válido hasta el ${d}`,price:"Precio",ask:"Consultar precio",loc:"es-US",
+  err:"No pudimos cargar el catálogo. Revisa tu conexión e intenta de nuevo.",retry:"Reintentar",
+  waBase:"Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones",waModel:"Modelo",waCombo:"Combo"},
+ en:{pv:"Test version. Do not share. Reads the real Google Sheet.",load:"Loading catalog",
+  h2:"We're back on the road with you.",lead:"For everyone who rides a scooter or small bike to work, get around and save money every day.",
+  secmsg:"Still here for you",
+  msgs:[["Been a while since your last visit?","We're still right here."],["Your scooter still matters.","And so do you."],["You don't need the biggest bike","to go the farthest."],["Your ride shows up for you every day.","We want to keep taking care of it."],["Let's ride together again.",""]],
+  flasht:"The perfect reason to come back",flashp:"Master Motosport's Flash 2027 campaign in Miami.",
+  ftbadge:"Main promotion",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
+  go:"Find your ride",wa:"Message us on WhatsApp",
+  f1:"Free preventive check-up",f2:"Bundles for your model",f3:"Easy booking on WhatsApp",
+  pick:"Choose your scooter",models:"models",combo1:"bundle",combos:"bundles",nomodels:"Models coming soon.",
+  waSub:"Talk directly to Master Motosport",back:"Models",forYour:m=>`Bundles available for your ${m}.`,
+  change:"Switch model",combosT:"Bundles",avail:"available",star:"Star service",see:"See bundle",
+  nocombos:"No active bundles for this model right now.",askMine:m=>`Ask about my ${m}`,chat:"Chat directly on WhatsApp",
+  comboK:"Bundle",for:m=>`For ${m}`,incl:"Includes",cond:"Terms",more:m=>`More bundles for ${m}`,other:"Choose another model",book:"Book on WhatsApp",
+  promo:"Promo price",reg:"Regular price",until:d=>`Valid until ${d}`,price:"Price",ask:"Ask for price",loc:"en-US",
+  err:"We couldn't load the catalog. Check your connection and try again.",retry:"Try again",
+  waBase:"Hi, I saw the Master Motosport catalog and I'd like information about your services and promotions",waModel:"Model",waCombo:"Bundle"}};
+let LANG="es";
+try{const q=new URLSearchParams(location.search).get("lang");LANG=(q||localStorage.getItem("lang")||"es")==="en"?"en":"es";}catch(e){}
+const L=()=>T[LANG];
+function paintLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+  const pv=document.getElementById("pv"); if(pv) pv.textContent=L().pv;
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.l===LANG) return; LANG=b.dataset.l; try{localStorage.setItem("lang",LANG)}catch(e){}
+  paintLang(); if(window.DB) rerender();
+}));
+paintLang();
 const SHEET_ID = "124aZvw5MeV6hA158JGAntMXMPrjMI-D7tYn6zwRUJNY";
 
 const I = (id,cls="ic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -347,7 +459,7 @@ function pdate(v){
   if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)) return new Date(+m[3],m[1]-1,+m[2]);
   const d=new Date(v); return isNaN(d)?null:d;
 }
-const dstr = d => d.toLocaleDateString("es-US",{day:"numeric",month:"long",year:"numeric"});
+const dstr = d => d.toLocaleDateString(L().loc,{day:"numeric",month:"long",year:"numeric"});
 
 async function sheet(name){
   const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`;
@@ -369,7 +481,7 @@ const porN=list=>{
   return [...list.filter(c=>c.id===ESTRELLA),...resto].map((c,i)=>({...c,n:i+1,star:c.id===ESTRELLA}));
 };
 const STAR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>`;
-let DB=null;
+var DB=null;
 async function load(){
   const [models,combos,aj]=await Promise.all([sheet("Modelos"),sheet("Combos"),sheet("Ajustes")]);
   const cfg={}; aj.forEach(r=>{const k=String(r["Campo"]??"").toLowerCase(); const v=String(r["Valor"]??"");
@@ -394,15 +506,15 @@ async function load(){
 }
 
 function priceHTML(c){
-  const u=c.until?`<div class="until">Válido hasta el ${dstr(c.until)}</div>`:"";
-  if(c.promo!=null) return `<div class="price"><div class="lbl">Precio promocional</div><div class="big">${fmt(c.promo)}</div>${c.reg!=null&&c.reg>c.promo?`<div class="reg">Precio regular ${fmt(c.reg)}</div>`:""}${u}</div>`;
-  return `<div class="price"><div class="lbl">Precio</div><div class="ask">Consultar precio</div>${u}</div>`;
+  const t=L(); const u=c.until?`<div class="until">${esc(t.until(dstr(c.until)))}</div>`:"";
+  if(c.promo!=null) return `<div class="price"><div class="lbl">${t.promo}</div><div class="big">${fmt(c.promo)}</div>${c.reg!=null&&c.reg>c.promo?`<div class="reg">${t.reg} ${fmt(c.reg)}</div>`:""}${u}</div>`;
+  return `<div class="price"><div class="lbl">${t.price}</div><div class="ask">${t.ask}</div>${u}</div>`;
 }
 const checks = arr => `<ul class="checks">${arr.map(x=>`<li>${I("chk")}<span>${esc(x)}</span></li>`).join("")}</ul>`;
 const stagger = i => `style="animation-delay:${(i*70)}ms"`;
 // Número oficial confirmado por Marye: +1 305-965-4844. Si la hoja (Ajustes) trae otro número, manda la hoja.
 const WA_OFICIAL="13059654844";
-const WA_BASE="Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones";
+const WA_BASE_ES="Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones"; // texto aprobado por Marye; versión en inglés en T.en.waBase
 function waLink(text){ const n=DB.cfg.wa||WA_OFICIAL; return `https://wa.me/${n}?text=${encodeURIComponent(text)}`; }
 function cta(text,label,sub){
   const url=waLink(text); $("#cta").hidden=false;
@@ -420,88 +532,105 @@ function chrome(backText,href){
 let firstLoad=true;
 function home(){
   chrome("");
-  const c=DB.cfg;
-  const t=(c.title||"MASTER SCOOTER CARE").split(" "); const last=t.pop();
+  const c=DB.cfg, t=L();
   document.body.classList.toggle("intro",firstLoad); firstLoad=false;
   $("#app").innerHTML=`
-  <section class="cover" aria-label="Portada">
+  <section class="cover" aria-label="Miami Night Ride 2027">
     <div class="glow"></div><div class="sun"></div>
     ${city(11,140)}
     ${palms([[-30,1.25,0],[70,.95,1],[180,.7,0],[760,.75,1],[860,1.05,0],[960,1.3,1]])}
     <div class="road"><div class="plane"></div><div class="refl"></div></div>
     <div class="copy">
-      <span class="eyebrow">Miami Night Ride</span>
-      <h1>${esc(t.join(" "))} <b>${esc(last)}</b></h1>
-      ${c.sub?`<p>${esc(c.sub)}</p>`:""}
+      <span class="eyebrow">Master Motosport · Miami Night Ride 2027</span>
+      <h1 class="camp-h1">We never <b>forgot you.</b></h1>
+      <div class="camp-h2">${esc(t.h2)}</div>
+      <p class="camp-lead">${esc(t.lead)}</p>
     </div>
-    <div class="rider"><div class="beam"></div><div class="shadow"></div>${MOTO()}</div>
-    <a class="go-cta" href="#modelos" onclick="event.preventDefault();document.getElementById('modelos').scrollIntoView({behavior:'smooth'})">Elige tu moto ${I("chev")}</a>
+    <div class="riders"><svg class="s2" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg><svg class="s1" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg></div>
   </section>
-  <div class="feats">
-    <div class="feat">${I("shield")}<span>Revisión preventiva gratis</span></div>
-    <div class="feat">${I("gear")}<span>Combos por modelo</span></div>
-    <div class="feat">${I("cal")}<span>Reserva fácil por WhatsApp</span></div>
+  <div class="camp">
+    <div>
+      <h2 class="sec">${esc(t.secmsg)}</h2>
+      <div class="msgs">${t.msgs.map(([a,b])=>`<div class="msg">${esc(a)}${b?`<em>${esc(b)}</em>`:""}</div>`).join("")}</div>
+    </div>
+    <div>
+      <div class="flash"><div class="k">Flash 2027</div><div class="t">${esc(t.flasht)}</div><p>${esc(t.flashp)}</p></div>
+      <div class="ft">
+        <span class="badge">${STAR}<span>${esc(t.ftbadge)}</span></span>
+        <h3>Master <b>Full Throttle</b></h3>
+        <div class="tbd">${esc(t.fttbd)}</div>
+      </div>
+      <div class="ctas">
+        <a class="btn pri" href="#modelos" onclick="event.preventDefault();document.getElementById('modelos').scrollIntoView({behavior:'smooth'})">${esc(t.go)}</a>
+        <a class="btn wab" id="waCamp" href="${waLink(t.waBase+".")}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.wa)}</span></a>
+      </div>
+    </div>
   </div>
-  <h2 class="sec" id="modelos">Elige tu scooter <small>${DB.models.length} modelos</small></h2>
+  <div class="feats">
+    <div class="feat">${I("shield")}<span>${esc(t.f1)}</span></div>
+    <div class="feat">${I("gear")}<span>${esc(t.f2)}</span></div>
+    <div class="feat">${I("cal")}<span>${esc(t.f3)}</span></div>
+  </div>
+  <h2 class="sec" id="modelos">${esc(t.pick)} <small>${DB.models.length} ${t.models}</small></h2>
   ${DB.models.length?`<div class="grid">${DB.models.map((m,i)=>{const s=splitName(m.name);return `
     <a class="model" href="#/m/${m.id}" ${stagger(i)}>
       <span class="num">${String(i+1).padStart(2,"0")}</span>
       <div class="brand">${esc(m.brand||"Scooter")}</div>
       <div class="name${s.main.length>7?" long":""}">${esc(s.main)}</div>${s.yrs?`<div class="yrs">${esc(s.yrs)}</div>`:""}
-      <div class="bottom"><span class="n"><b>${m.combos.length}</b> ${m.combos.length===1?"combo":"combos"}</span>${MOTO()}</div>
+      <div class="bottom"><span class="n"><b>${m.combos.length}</b> ${m.combos.length===1?t.combo1:t.combos}</span>${MOTO()}</div>
     </a>`}).join("")}</div>`
-  :`<div class="empty">Pronto publicaremos los modelos.</div>`}
+  :`<div class="empty">${esc(t.nomodels)}</div>`}
   ${foot(true)}`;
-  cta(WA_BASE+".","Escríbenos por WhatsApp","Respuesta directa de Master Motosport");
+  cta(t.waBase+".",t.wa,t.waSub);
 }
 function model(id){
   const m=DB.models.find(x=>x.id===id); if(!m) return home();
   const s=splitName(m.name);
-  chrome("Modelos","#/");
+  const t=L(); chrome(t.back,"#/");
   $("#app").innerHTML=`
   <section class="mhero">${city(id.length*13+5,110)}
     <div class="in">
-      <div class="txt"><div class="brand">${esc(m.brand||"Scooter")}</div><h1>${esc(s.main)}</h1>${s.yrs?`<div class="yrs">${esc(s.yrs)}</div>`:""}<p>Combos disponibles para tu ${esc(s.main)}.</p></div>
+      <div class="txt"><div class="brand">${esc(m.brand||"Scooter")}</div><h1>${esc(s.main)}</h1>${s.yrs?`<div class="yrs">${esc(s.yrs)}</div>`:""}<p>${esc(t.forYour(s.main))}</p></div>
       <div class="pic">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(s.main)}" loading="lazy">`:MOTO()}</div>
     </div>
   </section>
-  <div class="swl">Cambiar de modelo</div>
-  <nav class="switch" aria-label="Cambiar de modelo">${DB.models.map(x=>`<a class="chip${x.id===m.id?" on":""}" href="#/m/${x.id}" ${x.id===m.id?'aria-current="page"':""}>${esc(splitName(x.name).main)}</a>`).join("")}</nav>
-  <h2 class="sec">Combos <small>${m.combos.length} disponibles</small></h2>
+  <div class="swl">${esc(t.change)}</div>
+  <nav class="switch" aria-label="${esc(t.change)}">${DB.models.map(x=>`<a class="chip${x.id===m.id?" on":""}" href="#/m/${x.id}" ${x.id===m.id?'aria-current="page"':""}>${esc(splitName(x.name).main)}</a>`).join("")}</nav>
+  <h2 class="sec">${t.combosT} <small>${m.combos.length} ${t.avail}</small></h2>
   <div class="combos">${m.combos.length?m.combos.map((c,i)=>`
     <a class="combo${c.star?" star":""}" href="#/m/${m.id}/${c.id}" ${stagger(i)}>
-      ${c.star?`<div class="ribbon">${STAR}Producto estrella</div>`:""}
+      ${c.star?`<div class="ribbon">${STAR}${t.star}</div>`:""}
       <div class="head"><span class="tag">${esc(c.n)}</span><h3>${esc(c.name)}</h3></div>
       <div class="body">${checks(c.serv)}
-        <div class="row">${priceHTML(c)}<span class="go">Ver combo ${MOTO()}</span></div>
+        <div class="row">${priceHTML(c)}<span class="go">${t.see} ${MOTO()}</span></div>
       </div>
-    </a>`).join(""):`<div class="empty">Por ahora no hay combos activos para este modelo.</div>`}</div>
+    </a>`).join(""):`<div class="empty">${esc(t.nocombos)}</div>`}</div>
   ${foot()}`;
   const on=document.querySelector(".chip.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
-  cta(`${WA_BASE}. Modelo: ${m.brand?m.brand+" ":""}${m.name}.`,`Consultar por mi ${s.main}`,"Chat directo por WhatsApp");
+  cta(`${t.waBase}. ${t.waModel}: ${m.brand?m.brand+" ":""}${m.name}.`,t.askMine(s.main),t.chat);
 }
 function combo(mid,cid){
   const m=DB.models.find(x=>x.id===mid); const c=m&&m.combos.find(x=>x.id===cid); if(!c) return model(mid);
   const s=splitName(m.name);
-  chrome(s.main,"#/m/"+m.id);
+  const t=L(); chrome(s.main,"#/m/"+m.id);
   $("#app").innerHTML=`
   <section class="detail">
     <div class="dhero">
       <div class="sun"></div>
       ${palms([[-20,.95,0],[60,.7,1],[880,.8,1],[950,1.05,0]])}
       <div class="ground"></div>
-      ${c.star?`<div class="starbadge">${STAR}Producto estrella</div>`:""}<div class="k">Combo ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
+      ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
       <div class="rider">${MOTO()}</div>
-      <div class="for">${MOTO()}Para ${esc(s.main)}</div>
+      <div class="for">${MOTO()}${esc(t.for(s.main))}</div>
     </div>
     <div class="pbox">${I("tagi")}${priceHTML(c)}</div>
-    <h2 class="mini">Incluye</h2>
+    <h2 class="mini">${t.incl}</h2>
     <div class="box">${checks(c.serv)}</div>
     ${c.ben.length?`<div class="note">${I("info")}<ul>${c.ben.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
-    ${c.cond.length?`<div class="note cond">${I("info")}<div><b>Condiciones</b><ul>${c.cond.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
-    <div class="navb"><a class="pri" href="#/m/${m.id}">${I("chevl")}Más combos de ${esc(s.main)}</a><a href="#/">${MOTO()}Elegir otro modelo</a></div>
+    ${c.cond.length?`<div class="note cond">${I("info")}<div><b>${t.cond}</b><ul>${c.cond.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
+    <div class="navb"><a class="pri" href="#/m/${m.id}">${I("chevl")}${esc(t.more(s.main))}</a><a href="#/">${MOTO()}${esc(t.other)}</a></div>
   </section>${foot()}`;
-  cta(`${WA_BASE}. Modelo: ${m.brand?m.brand+" ":""}${m.name}. Combo ${c.n}: ${c.name}.`,"Reservar por WhatsApp",`${c.name} · ${s.main}`);
+  cta(`${t.waBase}. ${t.waModel}: ${m.brand?m.brand+" ":""}${m.name}. ${t.waCombo} ${c.n}: ${c.name}.`,t.book,`${c.name} · ${s.main}`);
 }
 
 /* Tarjeta de modelo: la moto arranca antes de cambiar de pantalla */
@@ -511,6 +640,11 @@ document.addEventListener("click",e=>{
 });
 
 let depth=0;
+function rerender(){
+  const y=scrollY; const p=location.hash.replace(/^#\/?/,"").split("/");
+  if(p[0]==="m"&&p[1]&&p[2]) combo(p[1],p[2]); else if(p[0]==="m"&&p[1]) model(p[1]); else home();
+  scrollTo(0,y);
+}
 function route(){
   window.scrollTo(0,0);
   const p=location.hash.replace(/^#\/?/,"").split("/");
@@ -521,7 +655,7 @@ function route(){
 }
 load().then(()=>{route();addEventListener("hashchange",route)}).catch(e=>{
   console.error(e);
-  $("#app").innerHTML=`<div class="err">No pudimos cargar el catálogo. Revisa tu conexión e intenta de nuevo.<br><br><button class="go" style="margin:0 auto" onclick="location.reload()">Reintentar</button></div>`;
+  $("#app").innerHTML=`<div class="err">${esc(L().err)}<br><br><button class="go" style="margin:0 auto" onclick="location.reload()">${esc(L().retry)}</button></div>`;
 });
 </script>
 </body>
