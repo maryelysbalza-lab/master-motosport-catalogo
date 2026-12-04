@@ -357,6 +357,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 .camp .b-main.ph .bm-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 78%;display:block;
   -webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
 .camp .b-main.ph .bm-txt{padding:0 20px 24px;margin-top:-34px;position:relative}
+.aud{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.aud-t{width:100%;font-size:13px;font-weight:700;color:#bff6ff;letter-spacing:.02em}
+.aud-c{padding:5px 10px;border-radius:999px;border:1px solid #16e0ff66;background:#16e0ff14;color:#fff;font-size:12.5px;font-weight:600}
 .mhero .pic img.real{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:35% 62%;box-shadow:0 0 0 1px #16e0ff55,0 0 24px #ff2bd644}
 .dhero .rider.real{position:relative;right:auto;bottom:auto;width:100%;max-width:520px;margin-top:14px}
 .dhero:has(.rider.real){padding-bottom:84px}
@@ -497,13 +500,15 @@ a.go{color:inherit}
 <div class="cta" id="cta" hidden><div class="in" id="ctaIn"></div></div>
 
 <script>
+// ES_PRUEBA: true solo en /prueba/. En la versión definitiva es false: sin aviso amarillo y sin promociones pendientes.
+const ES_PRUEBA=true;
 /* ===== CONFIGURACIÓN: ID de la hoja de Google (no cambia) ===== */
 
 /* ===== Idiomas (solo textos fijos; los datos de la hoja se muestran tal cual) ===== */
 const T={
  es:{pv:"Versión de prueba. No compartir. Lee la hoja real de Google Sheets.",load:"Cargando catálogo",
   h1a:"¿Hace tiempo que",h1b:"no nos visitas?",h2:"¡Volvamos a rodar juntos!",lead:"Tu scooter sigue siendo parte de tu día a día. En Master Motosport seguimos aquí para cuidarla.",
-  b1t:"Seguimos aquí",b1a:"Tu scooter sigue siendo importante.",b1b:"Y para nosotros, tú también.",
+  b1t:"¡Seguimos aquí!",b1a:"No nos olvidamos de tu scooter ni de tu moto. Sabemos lo importante que es para tu economía, tu trabajo y tu día a día.",b1b:"Queremos volver a rodar contigo.",audT:"Para todos los que ruedan cada día:",aud:["Movilidad diaria y ahorro","Trabajo y entregas","Uber, Uber Eats y otras apps","Clientes de siempre","Nuevos clientes"],
   b2a:"No necesitas la moto más grande",b2b:"para llegar más lejos.",
   b3a:"Tu moto te acompaña todos los días.",b3b:"Nosotros queremos seguir cuidándola.",
   rtk:"Promoción secundaria",rtpend:"Pendiente de aprobación · no activa",rtt:"Ride Together",rtsub:"Ven con un amigo",
@@ -525,7 +530,7 @@ const T={
   waBase:"Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones",waModel:"Modelo",waCombo:"Combo"},
  en:{pv:"Test version. Do not share. Reads the real Google Sheet.",load:"Loading catalog",
   h1a:"Haven't seen you",h1b:"in a while?",h2:"Let's ride together again!",lead:"Your scooter is still part of your everyday life. At Master Motosport, we're still here to take care of it.",
-  b1t:"Still here for you",b1a:"Your scooter still matters.",b1b:"And so do you.",
+  b1t:"We're still here!",b1a:"We haven't forgotten your scooter or your motorcycle. We know how important it is for your budget, your work and your everyday life.",b1b:"We want to ride with you again.",audT:"For everyone who rides every day:",aud:["Daily commuting & savings","Work & deliveries","Uber, Uber Eats & other apps","Returning customers","New customers"],
   b2a:"You don't need the biggest bike",b2b:"to go the distance.",
   b3a:"Your ride is with you every day.",b3b:"We want to keep taking care of it.",
   rtk:"Secondary promotion",rtpend:"Pending approval · not active",rtt:"Ride Together",rtsub:"Bring a friend",
@@ -551,7 +556,7 @@ const L=()=>T[LANG];
 function paintLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
-  const pv=document.getElementById("pv"); if(pv) pv.textContent=L().pv;
+  const pv=document.getElementById("pv"); if(pv){ if(ES_PRUEBA) pv.textContent=L().pv; else pv.remove(); }
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.l===LANG) return; LANG=b.dataset.l; try{localStorage.setItem("lang",LANG)}catch(e){}
@@ -716,7 +721,7 @@ function home(){
   </section>
   <div class="camp">
     <div class="blocks">
-      <div class="b-main ph"><img class="bm-img" src="img/scooter.jpg" alt="" loading="lazy"><div class="bm-txt"><h2>${esc(t.b1t)}</h2><p>${esc(t.b1a)} <b>${esc(t.b1b)}</b></p></div></div>
+      <div class="b-main ph"><img class="bm-img" src="img/scooter.jpg" alt="" loading="lazy"><div class="bm-txt"><h2>${esc(t.b1t)}</h2><p>${esc(t.b1a)} <b>${esc(t.b1b)}</b></p><div class="aud"><span class="aud-t">${esc(t.audT)}</span>${t.aud.map(x=>`<span class="aud-c">${esc(x)}</span>`).join("")}</div></div></div>
       <div class="b-two">${esc(t.b2a)} <b>${esc(t.b2b)}</b></div>
       <div class="b-two alt">${esc(t.b3a)} <b>${esc(t.b3b)}</b></div>
     </div>
@@ -737,7 +742,7 @@ function home(){
         <a class="btn pri" href="#modelos" onclick="event.preventDefault();document.getElementById('modelos').scrollIntoView({behavior:'smooth'})">${esc(t.go)}</a>
         <a class="btn wab" id="waCamp" href="${waLink(t.waBase+".")}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.wa)}</span></a>
       </div>
-      <section class="rt${REFERIDOS_ACTIVA?"":" pend"}" aria-label="Ride Together">
+      ${(REFERIDOS_ACTIVA||ES_PRUEBA)?`<section class="rt${REFERIDOS_ACTIVA?"":" pend"}" aria-label="Ride Together">
         <div class="rt-ico" aria-hidden="true"><svg viewBox="0 0 48 36"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="17" cy="11" r="6"/><path d="M5 32c0-7 5.4-11 12-11s12 4 12 11"/><circle cx="33" cy="12" r="5" opacity=".8"/><path d="M31 21.5c7 0 12 3.6 12 10.5" opacity=".8"/></g></svg></div>
         <div class="rt-body">
           <div class="rt-top"><span class="rt-k">${esc(t.rtk)}</span>${REFERIDOS_ACTIVA?"":`<span class="rt-pend">${esc(t.rtpend)}</span>`}</div>
@@ -754,7 +759,7 @@ function home(){
             </div>
           </dialog>
         </div>
-      </section>
+      </section>`:""}
     </div>
   </div>
   <div class="feats">
