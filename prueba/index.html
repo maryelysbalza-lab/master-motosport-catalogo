@@ -345,6 +345,9 @@ async function sheet(name){
     if(typeof v==="string"){const m=v.match(/^Date\((\d+),(\d+),(\d+)/); if(m) v=`${m[1]}-${+m[2]+1}-${m[3]}`;}
     o[k]=typeof v==="string"?v.trim():v;});return o;}).filter(o=>Object.values(o).some(v=>v!==""));
 }
+// Orden visual: SERVICE COMPLETO MASTER siempre primero; los demás conservan el orden de la hoja.
+const COMBO_PRIMERO="service-completo-master";
+const primero=list=>[...list.filter(c=>c.id===COMBO_PRIMERO),...list.filter(c=>c.id!==COMBO_PRIMERO)];
 let DB=null;
 async function load(){
   const [models,combos,aj]=await Promise.all([sheet("Modelos"),sheet("Combos"),sheet("Ajustes")]);
@@ -365,7 +368,7 @@ async function load(){
   }).map(c=>({model:String(c["Modelo"]),n:c["N"],name:String(c["Combo"]),serv:list(c["Servicios"]),ben:list(c["Beneficios"]),cond:list(c["Condiciones"]),
     reg:money(c["Precio actual"]),promo:money(c["Precio promocional"]),until:pdate(c["Hasta"]),id:slug(String(c["Combo"]||c["N"]))}));
   const ms=models.filter(m=>yes(m["Activo"])).sort((a,b)=>(+a["Orden"]||99)-(+b["Orden"]||99))
-    .map(m=>({name:String(m["Modelo"]),brand:String(m["Marca"]??""),foto:safeUrl(m["Foto"]),id:slug(m["Modelo"]),combos:live.filter(c=>slug(c.model)===slug(m["Modelo"]))}));
+    .map(m=>({name:String(m["Modelo"]),brand:String(m["Marca"]??""),foto:safeUrl(m["Foto"]),id:slug(m["Modelo"]),combos:primero(live.filter(c=>slug(c.model)===slug(m["Modelo"])))}));
   DB={cfg,models:ms};
 }
 
