@@ -390,6 +390,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 .rt p.rt-lead{color:#fff;font-weight:700;font-size:15.5px}
 .rt-note{margin-top:10px;padding:8px 10px;border:1px dashed #ffd36b77;border-radius:10px;color:#ffe6a8;font-size:13px;font-weight:600}
 @media (min-width:900px){.rt{padding:18px 20px}.rt h3{font-size:30px}}
+/* Consultar por WhatsApp junto a «Consultar precio» */
+div.combo{cursor:pointer}
+.combo h3 a.cl{color:inherit}
+a.go{color:inherit}
+.askwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:46px;padding:0 14px;border-radius:12px;font-family:var(--disp);font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:linear-gradient(100deg,#1fb655,#2fe072 50%,#16e0ff 150%);border:1px solid #b8ffd6;box-shadow:0 0 14px #25d36655}
+.askwa svg{width:22px;height:22px}
+.askwa.big{margin-top:10px;min-height:54px;font-size:20px}
+.combo .askwa{position:relative;z-index:2}
+/* Master Full Throttle con datos de la hoja */
+.camp .ft .ftk{margin-top:10px;font-family:var(--disp);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.06em;color:#ffd36b;font-size:15px}
+.camp .ft .checks{margin:6px 0 4px}
+.camp .ft .ftp{font-size:13.5px;color:#d9d6ef}
+/* Ride Together: condiciones en letra pequeña */
+.rt-terms{margin-top:8px;font-size:12px;line-height:1.35;color:#bdb9d9}
+.rt-terms b{color:#ffe6a8;font-weight:700}
+.rt-terms ul{margin:3px 0 0 16px;padding:0}
+.rt-terms li{margin:1px 0}
 </style>
 </head>
 <body>
@@ -452,8 +469,11 @@ const T={
   b2a:"No necesitas la moto más grande",b2b:"para llegar más lejos.",
   b3a:"Tu moto te acompaña todos los días.",b3b:"Nosotros queremos seguir cuidándola.",
   rtk:"Promoción secundaria",rtpend:"Pendiente de aprobación · no activa",rtt:"Ride Together",rtsub:"Ven con un amigo",
-  rtmsg:["No vengas solo. Trae a un amigo o recomiéndanos a otro motociclista.","Si tu referido realiza y paga su primer servicio, recibirás un beneficio para tu próxima visita.","Y tu amigo también podrá recibir un beneficio de bienvenida."],
-  rtnote:"Por confirmar: beneficio para ti, beneficio de bienvenida, vigencia y condiciones.",
+  rtmsg:"No vengas solo. ¡Trae a un amigo y ambos reciben un descuento!",
+  rtprop:"Propuesta pendiente de aprobación:",rtterms:"Condiciones:",
+  rtlist:["Amigo nuevo: 10% de descuento en su primer servicio elegible, máximo $15.","Cliente que refiere: $10 de crédito por cada referido que complete y pague su servicio.","Vigencia del crédito: 60 días.","Tope de crédito acumulado: $30 por cliente.","No acumulable con otras promociones."],
+  ftsub:"Servicio completo · Combo 2 en todos los modelos",ftprice:"Precio según tu modelo. Elige tu scooter para verlo o consultarlo.",
+  waAsk:"Consultar por WhatsApp",waAskMsg:"Quiero consultar el precio.",
   ftbadge:"Promoción principal",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
   go:"Elige tu moto",wa:"Escríbenos por WhatsApp",
   f1:"Revisión preventiva gratis",f2:"Combos por modelo",f3:"Reserva fácil por WhatsApp",
@@ -471,8 +491,11 @@ const T={
   b2a:"You don't need the biggest bike",b2b:"to go the distance.",
   b3a:"Your ride is with you every day.",b3b:"We want to keep taking care of it.",
   rtk:"Secondary promotion",rtpend:"Pending approval · not active",rtt:"Ride Together",rtsub:"Bring a friend",
-  rtmsg:["Don't ride alone. Bring a friend or refer another rider.","When your referral books and pays for their first service, you'll get a benefit on your next visit.","And your friend can get a welcome benefit too."],
-  rtnote:"To be confirmed: your benefit, the welcome benefit, dates and terms.",
+  rtmsg:"Don't ride alone. Bring a friend and you both get a discount!",
+  rtprop:"Proposal pending approval:",rtterms:"Terms:",
+  rtlist:["New friend: 10% off their first eligible service, up to $15.","Referring customer: $10 credit for each referral who completes and pays for their service.","Credit valid for 60 days.","Credit cap: $30 per customer.","Can't be combined with other promotions."],
+  ftsub:"Full service · Bundle 2 for every model",ftprice:"Price depends on your model. Choose your scooter to see it or ask.",
+  waAsk:"Ask on WhatsApp",waAskMsg:"I'd like to know the price.",
   ftbadge:"Main promotion",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
   go:"Find your ride",wa:"Message us on WhatsApp",
   f1:"Free preventive check-up",f2:"Bundles for your model",f3:"Easy booking on WhatsApp",
@@ -554,15 +577,18 @@ async function sheet(name){
     if(typeof v==="string"){const m=v.match(/^Date\((\d+),(\d+),(\d+)/); if(m) v=`${m[1]}-${+m[2]+1}-${m[3]}`;}
     o[k]=typeof v==="string"?v.trim():v;});return o;}).filter(o=>Object.values(o).some(v=>v!==""));
 }
-// REGLA PERMANENTE (Marye, dic 2026): SERVICE COMPLETO MASTER es el PRODUCTO ESTRELLA.
-// Siempre va primero y con el número 1 en todos los modelos, sin importar su número en la hoja.
-// Los demás combos van después, ordenados por la columna N, y se numeran 2, 3, 4...
+// ORDEN DE COMBOS (Marye, 4 dic 2026): 1 PIT STOP EXPRESS, 2 MASTER FULL THROTTLE (servicio completo,
+// antes "SERVICE COMPLETO MASTER"), luego Frenada, Grip Pro, Grip City, Rodar Seguro y CVT.
+// El número de cada combo es el mismo en todos los modelos y coincide con la columna N de la hoja.
 // Ride Together (referidos): queda en false hasta que Marye apruebe beneficios, vigencia y condiciones.
 const REFERIDOS_ACTIVA=false;
-const ESTRELLA="service-completo-master";
+const ESTRELLA="master-full-throttle";
+const FT_NAME="MASTER FULL THROTTLE";
+const ALIAS={"service-completo-master":ESTRELLA};
+const ORDEN=["pit-stop-express",ESTRELLA,"frenada-segura","grip-pro-michelin","grip-city-shinko","rodar-seguro","cvt-al-100"];
 const porN=list=>{
-  const resto=list.filter(c=>c.id!==ESTRELLA).sort((a,b)=>(Number(a.n)||999)-(Number(b.n)||999));
-  return [...list.filter(c=>c.id===ESTRELLA),...resto].map((c,i)=>({...c,n:i+1,star:c.id===ESTRELLA}));
+  const pos=c=>{const k=ORDEN.indexOf(c.id);return k>=0?k+1:100+(Number(c.n)||99);};
+  return list.slice().sort((a,b)=>pos(a)-pos(b)).map(c=>{const k=ORDEN.indexOf(c.id);return {...c,n:k>=0?k+1:c.n,star:c.id===ESTRELLA};});
 };
 const STAR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>`;
 var DB=null;
@@ -583,12 +609,19 @@ async function load(){
     if(h && h<today) return false;
     return true;
   }).map(c=>({model:String(c["Modelo"]),n:c["N"],name:String(c["Combo"]),serv:list(c["Servicios"]),ben:list(c["Beneficios"]),cond:list(c["Condiciones"]),
-    reg:money(c["Precio actual"]),promo:money(c["Precio promocional"]),until:pdate(c["Hasta"]),id:slug(String(c["Combo"]||c["N"]))}));
+    reg:money(c["Precio actual"]),promo:money(c["Precio promocional"]),until:pdate(c["Hasta"]),id:slug(String(c["Combo"]||c["N"]))}))
+   .map(c=>ALIAS[c.id]?{...c,id:ALIAS[c.id],name:FT_NAME}:c);
   const ms=models.filter(m=>yes(m["Activo"])).sort((a,b)=>(+a["Orden"]||99)-(+b["Orden"]||99))
     .map(m=>({name:String(m["Modelo"]),brand:String(m["Marca"]??""),foto:safeUrl(m["Foto"]),id:slug(m["Modelo"]),combos:porN(live.filter(c=>slug(c.model)===slug(m["Modelo"])))}));
   DB={cfg,models:ms};
 }
 
+function askWA(m,c){
+  const t=L(); return waLink(`${t.waBase}. ${t.waAskMsg} ${t.waModel}: ${m.brand?m.brand+" ":""}${m.name}. ${t.waCombo} ${c.n}: ${c.name}.`);
+}
+function askBtn(m,c,cls=""){
+  const t=L(); return `<a class="askwa ${cls}" href="${askWA(m,c)}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.waAsk)}</span></a>`;
+}
 function priceHTML(c){
   const t=L(); const u=c.until?`<div class="until">${esc(t.until(dstr(c.until)))}</div>`:"";
   if(c.promo!=null) return `<div class="price"><div class="lbl">${t.promo}</div><div class="big">${fmt(c.promo)}</div>${c.reg!=null&&c.reg>c.promo?`<div class="reg">${t.reg} ${fmt(c.reg)}</div>`:""}${u}</div>`;
@@ -617,6 +650,7 @@ let firstLoad=true;
 function home(){
   chrome("");
   const c=DB.cfg, t=L();
+  const ftC=DB.models.map(x=>x.combos.find(k=>k.id===ESTRELLA)).find(Boolean); const ftServ=ftC?ftC.serv:[];
   document.body.classList.toggle("intro",firstLoad); firstLoad=false;
   $("#app").innerHTML=`
   <section class="cover photo" aria-label="Miami Night Ride 2027">
@@ -638,7 +672,7 @@ function home(){
       <div class="ft"><div class="fk">Flash 2027</div>
         <span class="badge">${STAR}<span>${esc(t.ftbadge)}</span></span>
         <h3>Master <b>Full Throttle</b></h3>
-        <div class="tbd">${esc(t.fttbd)}</div>
+        ${ftServ.length?`<div class="ftk">${esc(t.ftsub)}</div>${checks(ftServ)}<div class="ftp">${esc(t.ftprice)}</div>`:`<div class="tbd">${esc(t.fttbd)}</div>`}
       </div>
       <div class="ctas">
         <a class="btn pri" href="#modelos" onclick="event.preventDefault();document.getElementById('modelos').scrollIntoView({behavior:'smooth'})">${esc(t.go)}</a>
@@ -649,9 +683,8 @@ function home(){
         <div class="rt-body">
           <div class="rt-top"><span class="rt-k">${esc(t.rtk)}</span>${REFERIDOS_ACTIVA?"":`<span class="rt-pend">${esc(t.rtpend)}</span>`}</div>
           <h3>${esc(t.rtt)} <span>– ${esc(t.rtsub)}</span></h3>
-          <p class="rt-lead">${esc(t.rtmsg[0])}</p>
-          <p>${esc(t.rtmsg[1])} ${esc(t.rtmsg[2])}</p>
-          ${REFERIDOS_ACTIVA?"":`<div class="rt-note">${esc(t.rtnote)}</div>`}
+          <p class="rt-lead">${esc(t.rtmsg)}</p>
+          <div class="rt-terms"><b>${esc(REFERIDOS_ACTIVA?t.rtterms:t.rtprop)}</b><ul>${t.rtlist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
         </div>
       </section>
     </div>
@@ -688,13 +721,14 @@ function model(id){
   <nav class="switch" aria-label="${esc(t.change)}">${DB.models.map(x=>`<a class="chip${x.id===m.id?" on":""}" href="#/m/${x.id}" ${x.id===m.id?'aria-current="page"':""}>${esc(splitName(x.name).main)}</a>`).join("")}</nav>
   <h2 class="sec">${t.combosT} <small>${m.combos.length} ${t.avail}</small></h2>
   <div class="combos">${m.combos.length?m.combos.map((c,i)=>`
-    <a class="combo${c.star?" star":""}" href="#/m/${m.id}/${c.id}" ${stagger(i)}>
+    <div class="combo${c.star?" star":""}" data-href="#/m/${m.id}/${c.id}" ${stagger(i)}>
       ${c.star?`<div class="ribbon">${STAR}${t.star}</div>`:""}
-      <div class="head"><span class="tag">${esc(c.n)}</span><h3>${esc(c.name)}</h3></div>
+      <div class="head"><span class="tag">${esc(c.n)}</span><h3><a class="cl" href="#/m/${m.id}/${c.id}">${esc(c.name)}</a></h3></div>
       <div class="body">${checks(c.serv)}
-        <div class="row">${priceHTML(c)}<span class="go">${t.see} ${I("chev","ic gochev")}</span></div>
+        <div class="row">${priceHTML(c)}<a class="go" href="#/m/${m.id}/${c.id}">${t.see} ${I("chev","ic gochev")}</a></div>
+        ${c.promo==null?askBtn(m,c):""}
       </div>
-    </a>`).join(""):`<div class="empty">${esc(t.nocombos)}</div>`}</div>
+    </div>`).join(""):`<div class="empty">${esc(t.nocombos)}</div>`}</div>
   ${foot()}`;
   const on=document.querySelector(".chip.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
   cta(`${t.waBase}. ${t.waModel}: ${m.brand?m.brand+" ":""}${m.name}.`,t.askMine(s.main),t.chat);
@@ -712,7 +746,7 @@ function combo(mid,cid){
       ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
             <div class="for">${esc(t.for(s.main))}</div>
     </div>
-    <div class="pbox">${I("tagi")}${priceHTML(c)}</div>
+    <div class="pbox">${I("tagi")}${priceHTML(c)}</div>${c.promo==null?askBtn(m,c,"big"):""}
     <h2 class="mini">${t.incl}</h2>
     <div class="box">${checks(c.serv)}</div>
     ${c.ben.length?`<div class="note">${I("info")}<ul>${c.ben.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
@@ -722,6 +756,11 @@ function combo(mid,cid){
   cta(`${t.waBase}. ${t.waModel}: ${m.brand?m.brand+" ":""}${m.name}. ${t.waCombo} ${c.n}: ${c.name}.`,t.book,`${c.name} · ${s.main}`);
 }
 
+/* Tarjeta de combo: toda la tarjeta abre la ficha, salvo los botones */
+document.addEventListener("click",e=>{
+  const card=e.target.closest(".combo[data-href]"); if(!card||e.target.closest("a")) return;
+  location.hash=card.dataset.href;
+});
 /* Tarjeta de modelo: la moto arranca antes de cambiar de pantalla */
 document.addEventListener("click",e=>{
   const a=e.target.closest("a.model"); if(!a||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
