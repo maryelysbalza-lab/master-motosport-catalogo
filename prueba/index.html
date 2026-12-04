@@ -262,6 +262,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 .combo.star h3{text-shadow:0 0 18px #ff2bd699}
 @keyframes starflow{from{background-position:0 0,0 0}to{background-position:0 0,250% 0}}
 .starbadge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff7a3d 55%,#ff2bd6);color:#1a0820;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:14px;box-shadow:0 0 18px #ffd36b88}
+.tagl{margin:2px 14px 0;font-weight:700;font-style:italic;color:#ffe6a8;font-size:15px}
+.camp .ft .tagl{margin:8px 0 0;font-size:17px}
+.dhero .tagl{position:relative;z-index:2;display:inline-block;margin:8px 0 0;padding:4px 10px;border-radius:8px;background:rgba(10,6,24,.72);font-size:15px;color:#ffe6a8;text-shadow:none}
+.camp .ft2{margin-top:14px;border-radius:16px;padding:16px;border:1px solid #16e0ff66;background:linear-gradient(150deg,rgba(14,40,80,.6),rgba(10,6,24,.95) 65%);box-shadow:0 0 18px #16e0ff22}
+.camp .ft2-k{font-family:var(--disp);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--cyan)}
+.camp .ft2 h3{margin-top:4px;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(28px,8vw,40px);line-height:.95}
+.camp .ft2 h3 b{color:var(--cyan);text-shadow:0 0 14px #16e0ff88}
+.camp .ft2-p{margin-top:6px;color:#d9d6ef;font-size:14px;font-weight:600}
+.camp .ft2 .checks{margin-top:6px}
 .starbadge svg{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.combo.star{animation:none;opacity:1}}
 
@@ -501,7 +510,7 @@ const T={
   rtmsg:"No vengas solo. ¡Trae a un amigo y ambos reciben un descuento!",
   rtprop:"Propuesta pendiente de aprobación:",rtsee:"Ver condiciones",rtclose:"Cerrar",rtterms:"Condiciones:",
   rtlist:["Amigo nuevo: 10% de descuento en su primer servicio elegible, máximo $15.","Cliente que refiere: $10 de crédito por cada referido que complete y pague su servicio.","Vigencia del crédito: 60 días.","Tope de crédito acumulado: $30 por cliente.","No acumulable con otras promociones."],
-  ftsub:"Servicio completo · Combo 2 en todos los modelos",ftprice:"Precio según tu modelo. Elige tu scooter para verlo o consultarlo.",
+  ftsub:"Combo 2 · Servicio completo",ftalt:"Nuestra opción de servicio completo, para un mantenimiento de mayor alcance.",oiltag:"El mantenimiento esencial para seguir rodando.",oilsub:"Combo 1 · Cambio de aceite Motul + filtro",ftprice:"Precio según tu modelo. Elige tu scooter para verlo o consultarlo.",
   waAsk:"Agenda ya",waAskMsg:"Quiero consultar el precio.",
   ftbadge:"Producto estrella",flk:"Promo Flash 2027",fla:"Revisión preventiva",flb:"Gratis",flp:"¡Tu moto merece estar al día! Recibe una revisión preventiva GRATIS al adquirir cualquiera de nuestros combos promocionales.",flfine:"Promoción válida con la compra de cualquiera de los combos participantes.",flbtn:"Quiero mi revisión gratis",flmsg:"Quiero mi revisión preventiva gratis (Flash 2027).",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
   go:"Elige tu moto",wa:"Agenda ya",
@@ -523,7 +532,7 @@ const T={
   rtmsg:"Don't ride alone. Bring a friend and you both get a discount!",
   rtprop:"Proposal pending approval:",rtsee:"See terms",rtclose:"Close",rtterms:"Terms:",
   rtlist:["New friend: 10% off their first eligible service, up to $15.","Referring customer: $10 credit for each referral who completes and pays for their service.","Credit valid for 60 days.","Credit cap: $30 per customer.","Can't be combined with other promotions."],
-  ftsub:"Full service · Bundle 2 for every model",ftprice:"Price depends on your model. Choose your scooter to see it or ask.",
+  ftsub:"Bundle 2 · Full service",ftalt:"Our full-service option, for more complete maintenance.",oiltag:"The essential maintenance to keep you riding.",oilsub:"Bundle 1 · Motul oil change + filter",ftprice:"Price depends on your model. Choose your scooter to see it or ask.",
   waAsk:"Book now",waAskMsg:"I'd like to know the price.",
   ftbadge:"Star service",flk:"Flash Promo 2027",fla:"Free preventive",flb:"Check-up",flp:"Your ride deserves to stay in top shape! Get a FREE preventive check-up when you purchase any of our promotional bundles.",flfine:"Offer valid with the purchase of any participating bundle.",flbtn:"I want my free check-up",flmsg:"I'd like my free preventive check-up (Flash 2027).",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
   go:"Find your ride",wa:"Book now",
@@ -611,10 +620,13 @@ async function sheet(name){
 // El número de cada combo es el mismo en todos los modelos y coincide con la columna N de la hoja.
 // Ride Together (referidos): queda en false hasta que Marye apruebe beneficios, vigencia y condiciones.
 const REFERIDOS_ACTIVA=false;
-const ESTRELLA="master-full-throttle";
+// Correspondencia hoja → catálogo (Marye, 4 dic): PIT STOP EXPRESS = MASTER OIL PIT STOP (producto estrella); SERVICE COMPLETO MASTER = MASTER FULL THROTTLE (combo 2, sin estrella)
+const ESTRELLA="pit-stop-express";
+const OIL_NAME="MASTER OIL PIT STOP";
+const FT_ID="master-full-throttle";
 const FT_NAME="MASTER FULL THROTTLE";
-const ALIAS={"service-completo-master":ESTRELLA};
-const ORDEN=["pit-stop-express",ESTRELLA,"frenada-segura","grip-pro-michelin","grip-city-shinko","rodar-seguro","cvt-al-100"];
+const ALIAS={"service-completo-master":[FT_ID,FT_NAME],"master-full-throttle":[FT_ID,FT_NAME],"pit-stop-express":[ESTRELLA,OIL_NAME],"master-oil-pit-stop":[ESTRELLA,OIL_NAME]};
+const ORDEN=[ESTRELLA,FT_ID,"frenada-segura","grip-pro-michelin","grip-city-shinko","rodar-seguro","cvt-al-100"];
 const porN=list=>{
   const pos=c=>{const k=ORDEN.indexOf(c.id);return k>=0?k+1:100+(Number(c.n)||99);};
   return list.slice().sort((a,b)=>pos(a)-pos(b)).map(c=>{const k=ORDEN.indexOf(c.id);return {...c,n:k>=0?k+1:c.n,star:c.id===ESTRELLA};});
@@ -639,7 +651,7 @@ async function load(){
     return true;
   }).map(c=>({model:String(c["Modelo"]),n:c["N"],name:String(c["Combo"]),serv:list(c["Servicios"]),ben:list(c["Beneficios"]),cond:list(c["Condiciones"]),
     reg:money(c["Precio actual"]),promo:money(c["Precio promocional"]),until:pdate(c["Hasta"]),id:slug(String(c["Combo"]||c["N"]))}))
-   .map(c=>ALIAS[c.id]?{...c,id:ALIAS[c.id],name:FT_NAME}:c);
+   .map(c=>ALIAS[c.id]?{...c,id:ALIAS[c.id][0],name:ALIAS[c.id][1]}:c);
   const ms=models.filter(m=>yes(m["Activo"])).sort((a,b)=>(+a["Orden"]||99)-(+b["Orden"]||99))
     .map(m=>({name:String(m["Modelo"]),brand:String(m["Marca"]??""),foto:safeUrl(m["Foto"]),id:slug(m["Modelo"]),combos:porN(live.filter(c=>slug(c.model)===slug(m["Modelo"])))}));
   DB={cfg,models:ms};
@@ -680,7 +692,7 @@ let firstLoad=true;
 function home(){
   chrome("");
   const c=DB.cfg, t=L();
-  const ftC=DB.models.map(x=>x.combos.find(k=>k.id===ESTRELLA)).find(Boolean); const ftServ=ftC?ftC.serv:[];
+  const pick=id=>{const x=DB.models.map(m=>m.combos.find(k=>k.id===id)).find(Boolean);return x?x.serv:[];}; const oilServ=pick(ESTRELLA), ftServ=pick(FT_ID);
   document.body.classList.toggle("intro",firstLoad); firstLoad=false;
   $("#app").innerHTML=`
   <section class="cover photo" aria-label="Miami Night Ride 2027">
@@ -707,10 +719,17 @@ function home(){
     </div>
     <div>
       <div class="ft">
-        <span class="badge">${STAR}<span>${esc(t.ftbadge)}</span></span>
-        <h3>Master <b>Full Throttle</b></h3>
-        ${ftServ.length?`<div class="ftk">${esc(t.ftsub)}</div>${checks(ftServ)}<div class="ftp">${esc(t.ftprice)}</div>`:`<div class="tbd">${esc(t.fttbd)}</div>`}
+        <span class="badge">${STAR}<span>${esc(t.star)}</span></span>
+        <h3>Master <b>Oil Pit Stop</b></h3>
+        <p class="tagl">${esc(t.oiltag)}</p>
+        ${oilServ.length?`<div class="ftk">${esc(t.oilsub)}</div>${checks(oilServ)}<div class="ftp">${esc(t.ftprice)}</div>`:""}
       </div>
+      ${ftServ.length?`<div class="ft2">
+        <div class="ft2-k">${esc(t.ftsub)}</div>
+        <h3>Master <b>Full Throttle</b></h3>
+        <p class="ft2-p">${esc(t.ftalt)}</p>
+        ${checks(ftServ)}
+      </div>`:""}
       <div class="ctas">
         <a class="btn pri" href="#modelos" onclick="event.preventDefault();document.getElementById('modelos').scrollIntoView({behavior:'smooth'})">${esc(t.go)}</a>
         <a class="btn wab" id="waCamp" href="${waLink(t.waBase+".")}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.wa)}</span></a>
@@ -769,7 +788,7 @@ function model(id){
   <div class="combos">${m.combos.length?m.combos.map((c,i)=>`
     <div class="combo${c.star?" star":""}" data-href="#/m/${m.id}/${c.id}" ${stagger(i)}>
       ${c.star?`<div class="ribbon">${STAR}${t.star}</div>`:""}
-      <div class="head"><span class="tag">${esc(c.n)}</span><h3><a class="cl" href="#/m/${m.id}/${c.id}">${esc(c.name)}</a></h3></div>
+      <div class="head"><span class="tag">${esc(c.n)}</span><h3><a class="cl" href="#/m/${m.id}/${c.id}">${esc(c.name)}</a></h3></div>${c.star?`<p class="tagl">${esc(t.oiltag)}</p>`:""}
       <div class="body">${checks(c.serv)}
         <div class="row">${priceHTML(c)}<a class="go" href="#/m/${m.id}/${c.id}">${t.see} ${I("chev","ic gochev")}</a></div>
         ${c.promo==null?askBtn(m,c):""}
@@ -789,7 +808,7 @@ function combo(mid,cid){
       <div class="sun"></div>
       ${palms([[-20,.95,0],[60,.7,1],[880,.8,1],[950,1.05,0]])}
       <div class="ground"></div>
-      ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
+      ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>${c.star?`<p class="tagl">${esc(t.oiltag)}</p>`:""}
             <div class="for">${esc(t.for(s.main))}</div>
     </div>
     <div class="pbox">${I("tagi")}${priceHTML(c)}</div>${c.promo==null?askBtn(m,c,"big"):""}
