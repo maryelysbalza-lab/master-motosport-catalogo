@@ -335,6 +335,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
   .camp .b-main{grid-column:1/-1;padding:30px 26px}
   .camp .b-two{font-size:27px}
 }
+
+/* ===== Motos realistas (Racer + scooter) ===== */
+.cover.photo{height:auto;min-height:0;padding:22px 0 0;background:#05030c}
+.cover.photo .copy{position:relative;top:auto}
+.cover.photo .hero-img{display:block;position:relative;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:56% 62%;margin-top:6px;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 86%,transparent);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 86%,transparent)}
+.cover.photo .tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 100%,#ff2bd633,transparent 70%),radial-gradient(60% 40% at 0 60%,#16e0ff22,transparent 70%)}
+.cover.photo:after{display:none}
+.intro .cover.photo .hero-img{animation:fade 1.2s .2s both}
+.camp .b-main.ph{padding:0;display:grid}
+.camp .b-main.ph .bm-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 78%;display:block;
+  -webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+.camp .b-main.ph .bm-txt{padding:0 20px 24px;margin-top:-34px;position:relative}
+.mhero .pic img.real{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:35% 62%;box-shadow:0 0 0 1px #16e0ff55,0 0 24px #ff2bd644}
+.dhero .rider.real{position:relative;right:auto;bottom:auto;width:100%;max-width:520px;margin-top:14px}
+.dhero:has(.rider.real){padding-bottom:84px}
+@media (min-width:900px){.dhero .rider.real{position:absolute;right:4%;bottom:12%;width:42%;margin:0}.dhero:has(.rider.real){padding-bottom:110px}}
+.dhero .rider.real img{width:100%;display:block;border-radius:14px;aspect-ratio:16/9;object-fit:cover;object-position:35% 70%;box-shadow:0 0 0 1px #16e0ff66,0 0 26px #ff2bd655}
+@media (min-width:900px){
+  .cover.photo{height:min(86vh,740px);padding:0}
+  .cover.photo .copy{position:absolute;top:13%;width:min(46vw,600px)}
+  .cover.photo .copy h1.camp-h1{font-size:clamp(56px,5.6vw,80px)}
+  .cover.photo .hero-img{position:absolute;top:0;bottom:0;right:0;left:28%;width:72%;height:100%;aspect-ratio:auto;margin:0;object-position:60% 60%;
+    -webkit-mask:linear-gradient(90deg,transparent 0,#000 22%,#000 100%);mask:linear-gradient(90deg,transparent 0,#000 22%,#000 100%)}
+  .camp .b-main.ph{grid-template-columns:1fr 1fr;align-items:center}
+  .camp .b-main.ph .bm-img{height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(270deg,#000 70%,transparent);mask:linear-gradient(270deg,#000 70%,transparent);order:2}
+  .camp .b-main.ph .bm-txt{margin:0;padding:30px 0 30px 26px}
+}
 </style>
 </head>
 <body>
@@ -556,22 +584,18 @@ function home(){
   const c=DB.cfg, t=L();
   document.body.classList.toggle("intro",firstLoad); firstLoad=false;
   $("#app").innerHTML=`
-  <section class="cover" aria-label="Miami Night Ride 2027">
-    <div class="glow"></div><div class="sun"></div>
-    ${city(11,140)}
-    ${palms([[-30,1.25,0],[70,.95,1],[180,.7,0],[760,.75,1],[860,1.05,0],[960,1.3,1]])}
-    <div class="road"><div class="plane"></div><div class="refl"></div></div>
+  <section class="cover photo" aria-label="Miami Night Ride 2027">
+    <img class="hero-img" src="img/racer.jpg" alt="" fetchpriority="high"><div class="tint"></div>
     <div class="copy">
       <span class="eyebrow">Master Motosport · Miami Night Ride 2027</span>
       <h1 class="camp-h1">${esc(t.h1a)} <b>${esc(t.h1b)}</b></h1>
       <div class="camp-h2">${esc(t.h2)}</div>
       <p class="camp-lead">${esc(t.lead)}</p>
     </div>
-    <div class="riders"><svg class="s2" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg><svg class="s1" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg></div>
   </section>
   <div class="camp">
     <div class="blocks">
-      <div class="b-main"><h2>${esc(t.b1t)}</h2><p>${esc(t.b1a)} <b>${esc(t.b1b)}</b></p></div>
+      <div class="b-main ph"><img class="bm-img" src="img/scooter.jpg" alt="" loading="lazy"><div class="bm-txt"><h2>${esc(t.b1t)}</h2><p>${esc(t.b1a)} <b>${esc(t.b1b)}</b></p></div></div>
       <div class="b-two">${esc(t.b2a)} <b>${esc(t.b2b)}</b></div>
       <div class="b-two alt">${esc(t.b3a)} <b>${esc(t.b3b)}</b></div>
     </div>
@@ -612,7 +636,7 @@ function model(id){
   <section class="mhero">${city(id.length*13+5,110)}
     <div class="in">
       <div class="txt"><div class="brand">${esc(m.brand||"Scooter")}</div><h1>${esc(s.main)}</h1>${s.yrs?`<div class="yrs">${esc(s.yrs)}</div>`:""}<p>${esc(t.forYour(s.main))}</p></div>
-      <div class="pic">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(s.main)}" loading="lazy">`:MOTO()}</div>
+      <div class="pic">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(s.main)}" loading="lazy">`:`<img class="real" src="img/scooter.jpg" alt="" loading="lazy">`}</div>
     </div>
   </section>
   <div class="swl">${esc(t.change)}</div>
@@ -641,7 +665,7 @@ function combo(mid,cid){
       ${palms([[-20,.95,0],[60,.7,1],[880,.8,1],[950,1.05,0]])}
       <div class="ground"></div>
       ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
-      <div class="rider">${MOTO()}</div>
+      <div class="rider real"><img src="img/scooter.jpg" alt="" loading="lazy"></div>
       <div class="for">${MOTO()}${esc(t.for(s.main))}</div>
     </div>
     <div class="pbox">${I("tagi")}${priceHTML(c)}</div>
