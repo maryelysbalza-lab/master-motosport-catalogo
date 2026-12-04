@@ -663,13 +663,15 @@ function askWA(m,c){
 function askBtn(m,c,cls=""){
   const t=L(); return `<a class="askwa ${cls}" href="${askWA(m,c)}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.waAsk)}</span></a>`;
 }
-// PRECIO (Marye, 4 dic): columna «PRECIO» de la hoja, una celda por MODELO + COMBO. Vacía, 0 o texto = «Consultar precio».
-// «Precio actual» queda solo como referencia interna del tarifario y no se muestra.
-function colPrecio(c){ const k=Object.keys(c).find(x=>x.trim().toUpperCase()==="PRECIO"); return k?c[k]:null; }
+// PRECIOS (Marye, 4 dic): columna G «PRECIO» (antes «Precio actual») = precio regular por MODELO + COMBO.
+// Columna H «Precio promocional» = promo opcional. G+H: regular tachado + promo destacada. Solo G: ese precio. Ambos vacíos: «Consultar precio».
+// Se busca por nombre de encabezado, así funciona antes y después de renombrar G.
+function colPrecio(c){ const ks=Object.keys(c); const k=ks.find(x=>x.trim().toUpperCase()==="PRECIO")||ks.find(x=>x.trim().toLowerCase()==="precio actual"); return k?c[k]:null; }
 function priceHTML(c){
   const t=L(); const u=c.until?`<div class="until">${esc(t.until(dstr(c.until)))}</div>`:"";
-  if(c.promo!=null) return `<div class="price"><div class="lbl">${t.promo}</div><div class="big">${fmt(c.promo)}</div>${c.price!=null&&c.price>c.promo?`<div class="reg">${t.reg} ${fmt(c.price)}</div>`:""}${u}</div>`;
-  if(c.price!=null) return `<div class="price"><div class="lbl">${t.price}</div><div class="big">${fmt(c.price)}</div>${u}</div>`;
+  const promoReal=c.promo!=null&&(c.price==null||c.promo<c.price); // promo igual o mayor que G = se muestra como precio normal
+  if(promoReal) return `<div class="price"><div class="lbl">${t.promo}</div><div class="big">${fmt(c.promo)}</div>${c.price!=null?`<div class="reg">${t.reg} ${fmt(c.price)}</div>`:""}${u}</div>`;
+  if(c.price!=null||c.promo!=null) return `<div class="price"><div class="lbl">${t.price}</div><div class="big">${fmt(c.price??c.promo)}</div>${u}</div>`;
   return `<div class="price"><div class="lbl">${t.price}</div><div class="ask">${t.ask}</div>${u}</div>`;
 }
 const isFlash = x => /revisi[oó]n preventiva gratis/i.test(x);
