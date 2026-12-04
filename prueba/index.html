@@ -412,9 +412,10 @@ a.go{color:inherit}
 .hflash .hf-t{margin-top:10px;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(32px,9.6vw,52px);line-height:.92;color:#fff;text-shadow:0 0 16px #ff2bd699}
 .hflash .hf-t b{display:block;color:#ffd36b;font-size:1.35em;text-shadow:0 0 24px #ffd36bcc,0 0 2px #fff}
 .cover .copy p.hf-p{margin:10px auto 0;max-width:36ch;background:none;padding:0;color:#f4f1ff;font-size:15.5px;font-weight:600;text-shadow:none}
+.cover .copy p.hf-fine{margin:6px auto 0;max-width:40ch;background:none;padding:0;color:#cfcae8;font-size:12px;font-weight:500;line-height:1.35;text-shadow:none}
 .hf-btn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:linear-gradient(100deg,#1fb655,#2fe072 45%,#16e0ff 140%);border:1px solid #b8ffd6;box-shadow:0 0 22px #25d36699;color:#04140a;font-family:var(--disp);font-weight:900;font-size:20px;text-transform:uppercase}
 .hf-btn svg{width:26px;height:26px}
-@media (min-width:900px){.cover.photo{height:auto;min-height:min(86vh,740px)}.cover.photo .copy{position:relative;top:auto;padding:5vh 0 44px}.hflash{margin-left:0;text-align:left;max-width:480px}.cover .copy p.hf-p{margin-left:0}}
+@media (min-width:900px){.cover.photo{height:auto;min-height:min(86vh,740px)}.cover.photo .copy{position:relative;top:auto;padding:5vh 0 44px}.hflash{margin-left:0;text-align:left;max-width:480px}.cover .copy p.hf-p,.cover .copy p.hf-fine{margin-left:0}}
 .rt-link{margin-top:8px;padding:6px 0;background:none;border:0;color:#9fefff;font:inherit;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rt-dlg{width:min(92vw,440px);padding:0;border:1px solid #16e0ff88;border-radius:18px;background:linear-gradient(160deg,#0e1f45,#0a0618 70%);color:#e9e6fb;box-shadow:0 0 40px #16e0ff44}
 .rt-dlg::backdrop{background:rgba(3,2,12,.78);backdrop-filter:blur(3px)}
@@ -502,7 +503,7 @@ const T={
   rtlist:["Amigo nuevo: 10% de descuento en su primer servicio elegible, máximo $15.","Cliente que refiere: $10 de crédito por cada referido que complete y pague su servicio.","Vigencia del crédito: 60 días.","Tope de crédito acumulado: $30 por cliente.","No acumulable con otras promociones."],
   ftsub:"Servicio completo · Combo 2 en todos los modelos",ftprice:"Precio según tu modelo. Elige tu scooter para verlo o consultarlo.",
   waAsk:"Agenda ya",waAskMsg:"Quiero consultar el precio.",
-  ftbadge:"Producto estrella",flk:"Promo Flash 2027",fla:"Revisión preventiva",flb:"Gratis",flp:"Queremos volver a verte. Master Motosport te ofrece una revisión preventiva gratis para tu scooter o moto de baja cilindrada.",flbtn:"Quiero mi revisión gratis",flmsg:"Quiero mi revisión preventiva gratis (Flash 2027).",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
+  ftbadge:"Producto estrella",flk:"Promo Flash 2027",fla:"Revisión preventiva",flb:"Gratis",flp:"¡Tu moto merece estar al día! Recibe una revisión preventiva GRATIS al adquirir cualquiera de nuestros combos promocionales.",flfine:"Promoción válida con la compra de cualquiera de los combos participantes.",flbtn:"Quiero mi revisión gratis",flmsg:"Quiero mi revisión preventiva gratis (Flash 2027).",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
   go:"Elige tu moto",wa:"Agenda ya",
   f1:"Revisión preventiva gratis",f2:"Combos por modelo",f3:"Reserva fácil por WhatsApp",
   pick:"Elige tu scooter",models:"modelos",combo1:"combo",combos:"combos",nomodels:"Pronto publicaremos los modelos.",
@@ -524,7 +525,7 @@ const T={
   rtlist:["New friend: 10% off their first eligible service, up to $15.","Referring customer: $10 credit for each referral who completes and pays for their service.","Credit valid for 60 days.","Credit cap: $30 per customer.","Can't be combined with other promotions."],
   ftsub:"Full service · Bundle 2 for every model",ftprice:"Price depends on your model. Choose your scooter to see it or ask.",
   waAsk:"Book now",waAskMsg:"I'd like to know the price.",
-  ftbadge:"Star service",flk:"Flash Promo 2027",fla:"Free preventive",flb:"Check-up",flp:"We want to see you again. Master Motosport is offering a free preventive check-up for your scooter or small-displacement motorcycle.",flbtn:"I want my free check-up",flmsg:"I'd like my free preventive check-up (Flash 2027).",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
+  ftbadge:"Star service",flk:"Flash Promo 2027",fla:"Free preventive",flb:"Check-up",flp:"Your ride deserves to stay in top shape! Get a FREE preventive check-up when you purchase any of our promotional bundles.",flfine:"Offer valid with the purchase of any participating bundle.",flbtn:"I want my free check-up",flmsg:"I'd like my free preventive check-up (Flash 2027).",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
   go:"Find your ride",wa:"Book now",
   f1:"Free preventive check-up",f2:"Bundles for your model",f3:"Easy booking on WhatsApp",
   pick:"Choose your scooter",models:"models",combo1:"bundle",combos:"bundles",nomodels:"Models coming soon.",
@@ -693,6 +694,7 @@ function home(){
         <div class="hf-k"><span class="hf-bolt" aria-hidden="true">⚡</span>${esc(t.flk)}</div>
         <h2 class="hf-t">${esc(t.fla)} <b>${esc(t.flb)}</b></h2>
         <p class="hf-p">${esc(t.flp)}</p>
+        <p class="hf-fine">${esc(t.flfine)}</p>
         <a class="hf-btn" href="${waLink(t.waBase+". "+t.flmsg)}" target="_blank" rel="noopener">${I("walogo")}<span>${esc(t.flbtn)}</span></a>
       </div>
     </div>
