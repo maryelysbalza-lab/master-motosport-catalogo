@@ -314,6 +314,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
   .camp .btn{font-size:19px;white-space:nowrap;padding:0 10px}
 }
 @media (prefers-reduced-motion:reduce){.camp .ft,.cover .riders svg{animation:none}}
+
+/* Flash 2027: portada con pregunta y segunda pantalla en tres bloques */
+.cover .copy h1.camp-h1{font-size:clamp(38px,10.6vw,92px);line-height:.9}
+.cover .copy h1.camp-h1 b{display:block}
+.camp .blocks{display:grid;gap:12px;margin-top:26px}
+.camp .b-main{position:relative;overflow:hidden;border-radius:20px;padding:26px 20px 24px;border:1px solid #ff2bd677;background:radial-gradient(90% 120% at 100% 0,#ff2bd640,transparent 60%),radial-gradient(80% 120% at 0 100%,#16e0ff2e,transparent 60%),linear-gradient(160deg,#1b0a33,#0a0618);box-shadow:0 0 34px #ff2bd633}
+.camp .b-main h2{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(50px,15vw,96px);line-height:.86;text-shadow:0 0 22px #ff2bd6aa,0 3px 0 #0008}
+.camp .b-main h2:after{content:"";display:block;width:84px;height:5px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--red));box-shadow:0 0 12px var(--mag)}
+.camp .b-main p{margin-top:14px;font-size:18px;font-weight:600;color:#e9e6fb;line-height:1.35}
+.camp .b-main p b{display:block;margin-top:4px;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(26px,7.4vw,38px);line-height:1;color:var(--cyan);text-shadow:0 0 16px #16e0ffaa}
+.camp .b-two{border-radius:18px;padding:22px 18px;border:1px solid #16e0ff44;border-left:6px solid var(--cyan);background:linear-gradient(100deg,rgba(22,224,255,.13),rgba(10,6,24,.92) 65%);font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(25px,7vw,34px);line-height:1.02;box-shadow:0 0 22px #16e0ff1f}
+.camp .b-two b{display:block;color:var(--cyan);text-shadow:0 0 14px #16e0ff99}
+.camp .b-two.alt{border-color:#ff2bd644;border-left-color:var(--mag);background:linear-gradient(100deg,rgba(255,43,214,.15),rgba(10,6,24,.92) 65%);box-shadow:0 0 22px #ff2bd61f}
+.camp .b-two.alt b{color:#ff5fd8;text-shadow:0 0 14px #ff2bd699}
+.camp .ft .fk{font-family:var(--disp);font-weight:900;font-style:italic;letter-spacing:.14em;color:#ffd36b;text-shadow:0 0 10px #ffd36b99;text-transform:uppercase;font-size:17px;margin-bottom:8px}
+.camp .ft{margin-top:26px}
+@media (min-width:900px){
+  .camp .blocks{grid-template-columns:1fr 1fr}
+  .camp .b-main{grid-column:1/-1;padding:30px 26px}
+  .camp .b-two{font-size:27px}
+}
 </style>
 </head>
 <body>
@@ -371,10 +392,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
 /* ===== Idiomas (solo textos fijos; los datos de la hoja se muestran tal cual) ===== */
 const T={
  es:{pv:"Versión de prueba. No compartir. Lee la hoja real de Google Sheets.",load:"Cargando catálogo",
-  h2:"Volvimos a rodar contigo.",lead:"Para quienes usan su scooter o su moto pequeña para trabajar, moverse y ahorrar cada día.",
-  secmsg:"Seguimos aquí",
-  msgs:[["¿Hace tiempo que no nos visitas?","¡Aquí seguimos!"],["Tu scooter sigue siendo importante.","Y para nosotros, tú también."],["No necesitas la moto más grande","para llegar más lejos."],["Tu moto te acompaña todos los días.","Nosotros queremos seguir cuidándola."],["¡Volvamos a rodar juntos!",""]],
-  flasht:"Una razón para volver a visitarnos",flashp:"Campaña Flash 2027 de Master Motosport en Miami.",
+  h1a:"¿Hace tiempo que",h1b:"no nos visitas?",h2:"¡Volvamos a rodar juntos!",lead:"Tu scooter sigue siendo parte de tu día a día. En Master Motosport seguimos aquí para cuidarla.",
+  b1t:"Seguimos aquí",b1a:"Tu scooter sigue siendo importante.",b1b:"Y para nosotros, tú también.",
+  b2a:"No necesitas la moto más grande",b2b:"para llegar más lejos.",
+  b3a:"Tu moto te acompaña todos los días.",b3b:"Nosotros queremos seguir cuidándola.",
   ftbadge:"Promoción principal",fttbd:"Por confirmar: qué incluye Master Full Throttle. No muestro servicios ni precios hasta que los apruebes.",
   go:"Elige tu moto",wa:"Escríbenos por WhatsApp",
   f1:"Revisión preventiva gratis",f2:"Combos por modelo",f3:"Reserva fácil por WhatsApp",
@@ -387,10 +408,10 @@ const T={
   err:"No pudimos cargar el catálogo. Revisa tu conexión e intenta de nuevo.",retry:"Reintentar",
   waBase:"Hola, vi el catálogo de Master Motosport y quiero información sobre sus servicios y promociones",waModel:"Modelo",waCombo:"Combo"},
  en:{pv:"Test version. Do not share. Reads the real Google Sheet.",load:"Loading catalog",
-  h2:"We're back on the road with you.",lead:"For everyone who rides a scooter or small bike to work, get around and save money every day.",
-  secmsg:"Still here for you",
-  msgs:[["Been a while since your last visit?","We're still right here."],["Your scooter still matters.","And so do you."],["You don't need the biggest bike","to go the farthest."],["Your ride shows up for you every day.","We want to keep taking care of it."],["Let's ride together again.",""]],
-  flasht:"The perfect reason to come back",flashp:"Master Motosport's Flash 2027 campaign in Miami.",
+  h1a:"Haven't seen you",h1b:"in a while?",h2:"Let's ride together again!",lead:"Your scooter is still part of your everyday life. At Master Motosport, we're still here to take care of it.",
+  b1t:"Still here for you",b1a:"Your scooter still matters.",b1b:"And so do you.",
+  b2a:"You don't need the biggest bike",b2b:"to go the distance.",
+  b3a:"Your ride is with you every day.",b3b:"We want to keep taking care of it.",
   ftbadge:"Main promotion",fttbd:"To be confirmed: what Master Full Throttle includes. No services or prices shown until you approve them.",
   go:"Find your ride",wa:"Message us on WhatsApp",
   f1:"Free preventive check-up",f2:"Bundles for your model",f3:"Easy booking on WhatsApp",
@@ -542,20 +563,20 @@ function home(){
     <div class="road"><div class="plane"></div><div class="refl"></div></div>
     <div class="copy">
       <span class="eyebrow">Master Motosport · Miami Night Ride 2027</span>
-      <h1 class="camp-h1">We never <b>forgot you.</b></h1>
+      <h1 class="camp-h1">${esc(t.h1a)} <b>${esc(t.h1b)}</b></h1>
       <div class="camp-h2">${esc(t.h2)}</div>
       <p class="camp-lead">${esc(t.lead)}</p>
     </div>
     <div class="riders"><svg class="s2" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg><svg class="s1" viewBox="0 0 124 72" aria-hidden="true"><use href="#scooter"/></svg></div>
   </section>
   <div class="camp">
-    <div>
-      <h2 class="sec">${esc(t.secmsg)}</h2>
-      <div class="msgs">${t.msgs.map(([a,b])=>`<div class="msg">${esc(a)}${b?`<em>${esc(b)}</em>`:""}</div>`).join("")}</div>
+    <div class="blocks">
+      <div class="b-main"><h2>${esc(t.b1t)}</h2><p>${esc(t.b1a)} <b>${esc(t.b1b)}</b></p></div>
+      <div class="b-two">${esc(t.b2a)} <b>${esc(t.b2b)}</b></div>
+      <div class="b-two alt">${esc(t.b3a)} <b>${esc(t.b3b)}</b></div>
     </div>
     <div>
-      <div class="flash"><div class="k">Flash 2027</div><div class="t">${esc(t.flasht)}</div><p>${esc(t.flashp)}</p></div>
-      <div class="ft">
+      <div class="ft"><div class="fk">Flash 2027</div>
         <span class="badge">${STAR}<span>${esc(t.ftbadge)}</span></span>
         <h3>Master <b>Full Throttle</b></h3>
         <div class="tbd">${esc(t.fttbd)}</div>
