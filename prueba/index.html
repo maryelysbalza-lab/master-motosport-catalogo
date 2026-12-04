@@ -363,6 +363,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
   .camp .b-main.ph .bm-img{height:100%;aspect-ratio:auto;-webkit-mask:linear-gradient(270deg,#000 70%,transparent);mask:linear-gradient(270deg,#000 70%,transparent);order:2}
   .camp .b-main.ph .bm-txt{margin:0;padding:30px 0 30px 26px}
 }
+/* Fichas y tarjetas de combo sin motos decorativas */
+.go .gochev{width:18px;height:18px;transition:transform .35s}
+.combo:hover .go .gochev,.combo:active .go .gochev{transform:translateX(4px)}
+.dhero{padding-bottom:72px}
+.dhero h1{position:relative;z-index:3}
+.dhero .sun{opacity:.4;width:120px;right:4%}
+/* Portada: scooter + moto pequeña */
+.cover.photo .hero-img{object-position:44% 62%}
+@media (min-width:900px){
+  .cover.photo{height:min(82vh,640px)}
+  .cover.photo .copy{width:min(40vw,540px);top:12%}
+  .cover.photo .hero-img{left:38%;width:62%;object-position:34% 62%}
+}
 </style>
 </head>
 <body>
@@ -585,7 +598,7 @@ function home(){
   document.body.classList.toggle("intro",firstLoad); firstLoad=false;
   $("#app").innerHTML=`
   <section class="cover photo" aria-label="Miami Night Ride 2027">
-    <img class="hero-img" src="img/racer.jpg" alt="" fetchpriority="high"><div class="tint"></div>
+    <img class="hero-img" src="img/hero.jpg" alt="" fetchpriority="high"><div class="tint"></div>
     <div class="copy">
       <span class="eyebrow">Master Motosport · Miami Night Ride 2027</span>
       <h1 class="camp-h1">${esc(t.h1a)} <b>${esc(t.h1b)}</b></h1>
@@ -647,7 +660,7 @@ function model(id){
       ${c.star?`<div class="ribbon">${STAR}${t.star}</div>`:""}
       <div class="head"><span class="tag">${esc(c.n)}</span><h3>${esc(c.name)}</h3></div>
       <div class="body">${checks(c.serv)}
-        <div class="row">${priceHTML(c)}<span class="go">${t.see} ${MOTO()}</span></div>
+        <div class="row">${priceHTML(c)}<span class="go">${t.see} ${I("chev","ic gochev")}</span></div>
       </div>
     </a>`).join(""):`<div class="empty">${esc(t.nocombos)}</div>`}</div>
   ${foot()}`;
@@ -665,8 +678,7 @@ function combo(mid,cid){
       ${palms([[-20,.95,0],[60,.7,1],[880,.8,1],[950,1.05,0]])}
       <div class="ground"></div>
       ${c.star?`<div class="starbadge">${STAR}${t.star}</div>`:""}<div class="k">${t.comboK} ${esc(c.n)}</div><h1>${esc(c.name)}</h1>
-      <div class="rider real"><img src="img/scooter.jpg" alt="" loading="lazy"></div>
-      <div class="for">${MOTO()}${esc(t.for(s.main))}</div>
+            <div class="for">${esc(t.for(s.main))}</div>
     </div>
     <div class="pbox">${I("tagi")}${priceHTML(c)}</div>
     <h2 class="mini">${t.incl}</h2>
